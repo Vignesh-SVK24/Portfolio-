@@ -34,17 +34,14 @@ document.querySelectorAll('a, button, .project-card, .dot').forEach(el => {
     });
 });
 
-// ===== HERO ANIMATION =====
+// ===== HERO ANIMATION (Slow Mask Rise) =====
 function animateHero() {
-    const elements = document.querySelectorAll('.hero-section [data-animate]');
-    elements.forEach((el, i) => {
-        const delay = parseFloat(el.dataset.delay || 0) * 1000;
-        setTimeout(() => {
-            el.style.opacity = '1';
-            el.style.transform = 'translate(0, 0)';
-            el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
-        }, 300 + delay + i * 100);
-    });
+    const heroSection = document.getElementById('hero');
+    if (heroSection) {
+        requestAnimationFrame(() => {
+            heroSection.classList.add('hero-revealed');
+        });
+    }
 }
 
 // ===== MOBILE NAV =====
@@ -516,25 +513,26 @@ function initCard3DTilt() {
 // ===== HERO PORTRAIT 3D PARALLAX TILT =====
 function initHero3DParallax() {
     if (window.innerWidth < 768) return;
-    const heroPortrait = document.querySelector('.hero-portrait');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const heroPortraitImg = document.querySelector('.hero-portrait img');
     const heroSection = document.getElementById('hero');
 
-    if (heroPortrait && heroSection) {
+    if (heroPortraitImg && heroSection) {
         heroSection.addEventListener('mousemove', (e) => {
             const rect = heroSection.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width - 0.5;
             const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-            heroPortrait.style.transform = `perspective(1000px) rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 14).toFixed(2)}deg) translateZ(12px)`;
+            heroPortraitImg.style.transform = `perspective(1000px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg) translate3d(${(x * 8).toFixed(1)}px, 0, 8px)`;
         });
 
         heroSection.addEventListener('mouseleave', () => {
-            heroPortrait.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(0)';
-            heroPortrait.style.transition = 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            heroPortraitImg.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)';
+            heroPortraitImg.style.transition = 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
         });
 
         heroSection.addEventListener('mouseenter', () => {
-            heroPortrait.style.transition = 'none';
+            heroPortraitImg.style.transition = 'none';
         });
     }
 }
