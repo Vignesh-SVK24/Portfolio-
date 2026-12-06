@@ -217,6 +217,7 @@ document.querySelectorAll('a[target="_blank"]').forEach(link => {
 function initThreeScene() {
     const canvas = document.getElementById('bg-3d-canvas');
     if (!canvas || typeof THREE === 'undefined') return;
+    const isMobile = window.innerWidth <= 768;
 
     // --- Scene, Camera & Renderer ---
     const scene = new THREE.Scene();
@@ -822,10 +823,14 @@ function initProjectsRadialCarousel() {
     updateCarousel(0);
 }
 
-// Initialize 3D Engine on window load
+// Initialize 3D Engine & Carousel on DOMContentLoaded
 window.addEventListener('DOMContentLoaded', () => {
-    initThreeScene();
+    initProjectsRadialCarousel();
     initCard3DTilt();
     initHero3DParallax();
-    initProjectsRadialCarousel();
+    try {
+        initThreeScene();
+    } catch (err) {
+        console.warn('3D scene initialization skipped:', err);
+    }
 });
