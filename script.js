@@ -475,7 +475,7 @@ function initThreeScene() {
 function initCard3DTilt() {
     if (window.innerWidth < 768) return; // Touch devices keep standard smooth performance
 
-    const tiltCards = document.querySelectorAll('.project-card, .work-card');
+    const tiltCards = document.querySelectorAll('.work-card');
 
     tiltCards.forEach(card => {
         let glare = card.querySelector('.card-3d-glare');
@@ -539,9 +539,289 @@ function initHero3DParallax() {
     }
 }
 
+// ===== 3D RADIAL PROJECT CAROUSEL =====
+function initProjectsRadialCarousel() {
+    const carousel = document.getElementById('projectsCarousel');
+    const stage = document.getElementById('radialStage');
+    const track = document.getElementById('radialTrack');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    const pagination = document.getElementById('carouselPagination');
+
+    if (!carousel || !stage || !track) return;
+
+    const cards = Array.from(track.querySelectorAll('.project-card'));
+    const total = cards.length;
+    if (total === 0) return;
+
+    let activeIndex = 0;
+    let dragOffsetPx = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let hasMoved = false;
+
+    // Build pagination dots
+    const dots = [];
+    if (pagination) {
+        pagination.innerHTML = '';
+        cards.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'radial-dot';
+            dot.setAttribute('role', 'tab');
+            dot.setAttribute('aria-label', `Show project ${idx + 1}`);
+            dot.addEventListener('click', () => goTo(idx));
+            pagination.appendChild(dot);
+            dots.push(dot);
+        });
+    }
+
+    function getWrappedOffset(index, current, dragShift = 0) {
+        const half = Math.floor(total / 2);
+        let diff = ((index - current + total + half) % total) - half;
+        return diff + dragShift;
+    }
+
+    function getLayoutConfig() {
+        const w = window.innerWidth;
+        if (w <= 768) {
+            return {
+                maxVisible: 1,
+                xStep1: Math.min(w * 0.48, 175),
+                xStep2: 260,
+                zStep1: -115,
+                zStep2: -240,
+                rot1: 18,
+                rot2: 30,
+                scale1: 0.82,
+                scale2: 0.66,
+                op1: 0.52,
+                op2: 0,
+                dragWidth: 220
+            };
+        }
+        if (w <= 992) {
+            return {
+                maxVisible: 1,
+                xStep1: 220,
+                xStep2: 350,
+                zStep1: -125,
+                zStep2: -270,
+                rot1: 22,
+                rot2: 35,
+                scale1: 0.84,
+                scale2: 0.68,
+                op1: 0.74,
+                op2: 0,
+                dragWidth: 260
+            };
+        }
+        return {
+            maxVisible: 2,
+            xStep1: 245,
+            xStep2: 435,
+            zStep1: -135,
+            zStep2: -280,
+            rot1: 22,
+            rot2: 38,
+            scale1: 0.85,
+            scale2: 0.70,
+            op1: 0.82,
+            op2: 0.45,
+            dragWidth: 280
+        };
+    }
+
+    function updateCarousel(dragShift = 0) {
+        const cfg = getLayoutConfig();
+
+        cards.forEach((card, idx) => {
+            const offset = getWrappedOffset(idx, activeIndex, dragShift);
+            const abs = Math.abs(offset);
+            const sign = offset === 0 ? 0 : Math.sign(offset);
+
+            let tx = 0;
+            let ty = 0;
+            let tz = 0;
+            let ry = 0;
+            let scale = 1;
+            let opacity = 1;
+
+            if (abs <= 1) {
+                tx = offset * cfg.xStep1;
+                ty = abs * 10;
+                tz = abs * cfg.zStep1;
+                ry = -offset * cfg.rot1;
+                scale = 1 - abs * (1 - cfg.scale1);
+                opacity = 1 - abs * (1 - cfg.op1);
+            } else if (abs <= 2) {
+                const t = abs - 1;
+                tx = sign * (cfg.xStep1 + t * (cfg.xStep2 - cfg.xStep1));
+                ty = 10 + t * 16;
+                tz = cfg.zStep1 + t * (cfg.zStep2 - cfg.zStep1);
+                ry = -sign * (cfg.rot1 + t * (cfg.rot2 - cfg.rot1));
+                scale = cfg.scale1 - t * (cfg.scale1 - cfg.scale2);
+                opacity = cfg.op1 - t * (cfg.op1 - cfg.op2);
+            } else {
+                tx = sign * (cfg.xStep2 + 80);
+                ty = 36;
+                tz = -400;
+                ry = -sign * 46;
+                scale = 0.58;
+                opacity = 0;
+            }
+
+            const isVisible = abs <= cfg.maxVisible + 0.35;
+            if (!isVisible && abs > 2) {
+                opacity = 0;
+            }
+
+            const zIndex = Math.round(20 - abs * 5);
+            const isActive = idx === activeIndex && Math.abs(dragShift) < 0.2;
+
+            card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            card.style.opacity = Math.max(0, Math.min(1, opacity)).toFixed(3);
+            card.style.zIndex = zIndex;
+            card.style.pointerEvents = opacity > 0.08 ? 'auto' : 'none';
+            card.classList.toggle('is-active', isActive);
+            card.setAttribute('aria-hidden', opacity <= 0.08 ? 'true' : 'false');
+        });
+
+        dots.forEach((dot, idx) => {
+            const active = idx === activeIndex;
+            dot.classList.toggle('active', active);
+            dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+    }
+
+    function goTo(index) {
+        activeIndex = ((index % total) + total) % total;
+        dragOffsetPx = 0;
+        updateCarousel(0);
+    }
+
+    function next() {
+        goTo(activeIndex + 1);
+    }
+
+    function prev() {
+        goTo(activeIndex - 1);
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', prev);
+    if (nextBtn) nextBtn.addEventListener('click', next);
+
+    // Clicking a side card brings it to the centre
+    cards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+            if (hasMoved) {
+                e.preventDefault();
+                return;
+            }
+            if (idx !== activeIndex) {
+                e.preventDefault();
+                goTo(idx);
+            }
+        });
+    });
+
+    // Keyboard Left / Right arrow navigation
+    carousel.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prev();
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            next();
+        }
+    });
+
+    // Mouse drag & touch swipe support
+    function onDragStart(clientX, clientY) {
+        isDragging = true;
+        hasMoved = false;
+        startX = clientX;
+        startY = clientY;
+        dragOffsetPx = 0;
+        stage.classList.add('is-dragging');
+    }
+
+    function onDragMove(clientX, clientY) {
+        if (!isDragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+
+        if (!hasMoved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+            isDragging = false;
+            stage.classList.remove('is-dragging');
+            updateCarousel(0);
+            return;
+        }
+
+        if (Math.abs(dx) > 6) {
+            hasMoved = true;
+        }
+
+        if (hasMoved) {
+            dragOffsetPx = dx;
+            const cfg = getLayoutConfig();
+            const shift = Math.max(-1.1, Math.min(1.1, dragOffsetPx / cfg.dragWidth));
+            updateCarousel(shift);
+        }
+    }
+
+    function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        stage.classList.remove('is-dragging');
+
+        if (hasMoved) {
+            if (dragOffsetPx <= -45) {
+                next();
+            } else if (dragOffsetPx >= 45) {
+                prev();
+            } else {
+                updateCarousel(0);
+            }
+        } else {
+            updateCarousel(0);
+        }
+
+        setTimeout(() => { hasMoved = false; }, 50);
+    }
+
+    stage.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        onDragStart(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', (e) => {
+        if (isDragging) onDragMove(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', () => {
+        if (isDragging) onDragEnd();
+    });
+
+    stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    stage.addEventListener('touchend', onDragEnd);
+    stage.addEventListener('touchcancel', onDragEnd);
+
+    window.addEventListener('resize', () => updateCarousel(0));
+
+    updateCarousel(0);
+}
+
 // Initialize 3D Engine on window load
 window.addEventListener('DOMContentLoaded', () => {
     initThreeScene();
     initCard3DTilt();
     initHero3DParallax();
+    initProjectsRadialCarousel();
 });

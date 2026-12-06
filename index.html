@@ -214,171 +214,224 @@
         </div>
     </section>
 
-    <!-- ======== PROJECTS SECTION (Image 2 - "My Art" style) ======== -->
+    <!-- ======== PROJECTS SECTION (3D Radial Card Carousel) ======== -->
     <section id="projects" class="section projects-section">
         <div class="container">
             <h2 class="section-title cursive-title" data-animate="fade-up">My Projects</h2>
-            <div class="projects-grid" data-animate="fade-up" data-delay="0.2">
-                <!-- Project: Space Colony: Frontier -->
-                <div class="project-card" id="project-space-colony">
-                    <div class="project-image">
-                        <a href="https://space-colony-frontier-two.vercel.app" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
-                            <img src="assets/images/space-colony-frontier.jpg" alt="Space Colony: Frontier 3D Combat Simulator Logo">
-                            <div class="project-overlay">
-                                <span class="project-link">
-                                    <i class="fas fa-play"></i>
-                                    <span>Play Game</span>
-                                </span>
+            <div class="radial-carousel" id="projectsCarousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="My Projects 3D Radial Carousel" data-animate="fade-up" data-delay="0.2">
+                <button type="button" class="radial-nav-btn radial-prev" id="carouselPrev" aria-label="Previous project">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="radial-stage" id="radialStage">
+                    <div class="radial-track" id="radialTrack">
+                        <!-- Project: Space Colony: Frontier -->
+                        <article class="project-card" id="project-space-colony" data-index="0">
+                            <div class="project-image">
+                                <a href="https://space-colony-frontier-two.vercel.app" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
+                                    <img src="assets/images/space-colony-frontier.jpg" alt="Space Colony: Frontier 3D Combat Simulator Logo">
+                                    <div class="project-overlay">
+                                        <span class="project-link">
+                                            <i class="fas fa-play"></i>
+                                            <span>Play Game</span>
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                    </div>
-                    <div class="project-info">
-                        <h3><a href="https://space-colony-frontier-two.vercel.app" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">Space Colony: Frontier</a></h3>
-                        <p>A real-time multiplayer & solo AI 3D space combat simulator featuring high-speed dogfights, plasma cannons, and tactical laser systems.</p>
-                        <div class="project-tags">
-                            <span>Three.js</span>
-                            <span>React 19</span>
-                            <span>Colyseus</span>
-                            <span>WebGL</span>
-                            <span>TypeScript</span>
-                        </div>
+                            <div class="project-info">
+                                <h3><a href="https://space-colony-frontier-two.vercel.app" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">Space Colony: Frontier</a></h3>
+                                <p>A real-time multiplayer & solo AI 3D space combat simulator featuring high-speed dogfights, plasma cannons, and tactical laser systems.</p>
+                                <div class="project-tags">
+                                    <span>Three.js</span>
+                                    <span>React 19</span>
+                                    <span>Colyseus</span>
+                                    <span>WebGL</span>
+                                    <span>TypeScript</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://space-colony-frontier-two.vercel.app" class="project-action-btn" target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-play"></i>
+                                        <span>Play Game</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 1 -->
+                        <article class="project-card" id="project-1" data-index="1">
+                            <div class="project-image">
+                                <img src="assets/images/mystery-word.jpg" alt="Mystery Word Game Logo">
+                                <div class="project-overlay">
+                                    <a href="https://svk-mystery-word-game.onrender.com" class="project-link" target="_blank" rel="noopener noreferrer" data-project="1">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Mystery Word Game</h3>
+                                <p>A real-time multiplayer word guessing game built with Socket.io</p>
+                                <div class="project-tags">
+                                    <span>Node.js</span>
+                                    <span>Socket.io</span>
+                                    <span>JavaScript</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://svk-mystery-word-game.onrender.com" class="project-action-btn" target="_blank" rel="noopener noreferrer" data-project="1">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 4 -->
+                        <article class="project-card" id="project-4" data-index="2">
+                            <div class="project-image">
+                                <img src="assets/images/home_bg.jpg" alt="Jurassic Dino Run">
+                                <div class="project-overlay">
+                                    <a href="https://vignesh-svk24.github.io/Dino-Game-/" class="project-link" target="_blank" rel="noopener noreferrer" data-project="4">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Jurassic Dino Run</h3>
+                                <p>An endless runner game with prehistoric obstacles and high-score tracking</p>
+                                <div class="project-tags">
+                                    <span>JavaScript</span>
+                                    <span>HTML5 Canvas</span>
+                                    <span>Game Dev</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://vignesh-svk24.github.io/Dino-Game-/" class="project-action-btn" target="_blank" rel="noopener noreferrer" data-project="4">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 5 -->
+                        <article class="project-card" id="project-5" data-index="3">
+                            <div class="project-image">
+                                <img src="assets/wood_bg.jpg" alt="Tic-Tac-Toe by SVK Creationz">
+                                <div class="project-overlay">
+                                    <a href="https://tic-tac-toe-svk.onrender.com/" class="project-link" target="_blank" rel="noopener noreferrer" data-project="5">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Tic-Tac-Toe Premium</h3>
+                                <p>A realistic wooden-themed game with offline and online multiplayer modes</p>
+                                <div class="project-tags">
+                                    <span>Node.js</span>
+                                    <span>Socket.io</span>
+                                    <span>Vanilla JS</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://tic-tac-toe-svk.onrender.com/" class="project-action-btn" target="_blank" rel="noopener noreferrer" data-project="5">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 6 -->
+                        <article class="project-card" id="project-6" data-index="4">
+                            <div class="project-image">
+                                <img src="assets/images/familynest-logo.jpg" alt="Family Nest App">
+                                <div class="project-overlay">
+                                    <a href="assets/FamilyNest.apk" class="project-link" download="FamilyNest.apk">
+                                        <i class="fas fa-download"></i>
+                                        <span>Download App</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Family Nest</h3>
+                                <p>A real-time family management mobile app built to connect family members.</p>
+                                <div class="project-tags">
+                                    <span>Capacitor</span>
+                                    <span>Firebase</span>
+                                    <span>JavaScript</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="assets/FamilyNest.apk" class="project-action-btn" download="FamilyNest.apk">
+                                        <i class="fas fa-download"></i>
+                                        <span>Download App</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 7 -->
+                        <article class="project-card" id="project-7" data-index="5">
+                            <div class="project-image">
+                                <img src="assets/images/arcane-academy.jpg" alt="Arcane Kingdom Academy Logo">
+                                <div class="project-overlay">
+                                    <a href="https://vignesh-svk24.github.io/Arcane-Kingdom/" class="project-link" target="_blank" rel="noopener noreferrer" data-project="7">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Arcane Kingdom Academy</h3>
+                                <p>A premium cinematic RPG wizard academy experience featuring custom spell-crafting, live AI wizards, and interactive lore archives.</p>
+                                <div class="project-tags">
+                                    <span>Vanilla JS</span>
+                                    <span>Web Audio API</span>
+                                    <span>Gemini AI</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://vignesh-svk24.github.io/Arcane-Kingdom/" class="project-action-btn" target="_blank" rel="noopener noreferrer" data-project="7">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Project 8 -->
+                        <article class="project-card" id="project-8" data-index="6">
+                            <div class="project-image bg-light">
+                                <img src="assets/images/quantum-learn.jpg" alt="Quantum Learn AI Logo">
+                                <div class="project-overlay">
+                                    <a href="https://vignesh-svk24.github.io/AI-Quantum-Algorithm/" class="project-link" target="_blank" rel="noopener noreferrer" data-project="8">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-info">
+                                <h3>Quantum Learn AI</h3>
+                                <p>An interactive quantum algorithm learning platform featuring 3D Bloch sphere visualizers, circuit workbench, and context-aware AI tutoring.</p>
+                                <div class="project-tags">
+                                    <span>React</span>
+                                    <span>Qiskit</span>
+                                    <span>Python</span>
+                                    <span>Groq AI</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://vignesh-svk24.github.io/AI-Quantum-Algorithm/" class="project-action-btn" target="_blank" rel="noopener noreferrer" data-project="8">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
-
-                <!-- Project 1 -->
-                <div class="project-card" id="project-1">
-                    <div class="project-image">
-                        <img src="assets/images/mystery-word.jpg" alt="Mystery Word Game Logo">
-                        <div class="project-overlay">
-                            <a href="https://svk-mystery-word-game.onrender.com" class="project-link" target="_blank" rel="noopener noreferrer" data-project="1">
-                                <i class="fas fa-external-link-alt"></i>
-                                <span>Visit Live Site</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Mystery Word Game</h3>
-                        <p>A real-time multiplayer word guessing game built with Socket.io</p>
-                        <div class="project-tags">
-                            <span>Node.js</span>
-                            <span>Socket.io</span>
-                            <span>JavaScript</span>
-                        </div>
-                    </div>
+                <button type="button" class="radial-nav-btn radial-next" id="carouselNext" aria-label="Next project">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="radial-controls">
+                    <div class="radial-pagination" id="carouselPagination" role="tablist" aria-label="Project slides"></div>
                 </div>
-
-
-                <!-- Project 4 -->
-                <div class="project-card" id="project-4">
-                    <div class="project-image">
-                        <img src="assets/images/home_bg.jpg" alt="Jurassic Dino Run">
-                        <div class="project-overlay">
-                            <a href="https://vignesh-svk24.github.io/Dino-Game-/" class="project-link" target="_blank" rel="noopener noreferrer" data-project="4">
-                                <i class="fas fa-external-link-alt"></i>
-                                <span>Visit Live Site</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Jurassic Dino Run</h3>
-                        <p>An endless runner game with prehistoric obstacles and high-score tracking</p>
-                        <div class="project-tags">
-                            <span>JavaScript</span>
-                            <span>HTML5 Canvas</span>
-                            <span>Game Dev</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 5 -->
-                <div class="project-card" id="project-5">
-                    <div class="project-image">
-                        <img src="assets/wood_bg.jpg" alt="Tic-Tac-Toe by SVK Creationz">
-                        <div class="project-overlay">
-                            <a href="https://tic-tac-toe-svk.onrender.com/" class="project-link" target="_blank" rel="noopener noreferrer" data-project="5">
-                                <i class="fas fa-external-link-alt"></i>
-                                <span>Visit Live Site</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Tic-Tac-Toe Premium</h3>
-                        <p>A realistic wooden-themed game with offline and online multiplayer modes</p>
-                        <div class="project-tags">
-                            <span>Node.js</span>
-                            <span>Socket.io</span>
-                            <span>Vanilla JS</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 6 -->
-                <div class="project-card" id="project-6">
-                    <div class="project-image">
-                        <img src="assets/images/familynest-logo.jpg" alt="Family Nest App">
-                        <div class="project-overlay">
-                            <a href="assets/FamilyNest.apk" class="project-link" download="FamilyNest.apk">
-                                <i class="fas fa-download"></i>
-                                <span>Download App</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Family Nest</h3>
-                        <p>A real-time family management mobile app built to connect family members.</p>
-                        <div class="project-tags">
-                            <span>Capacitor</span>
-                            <span>Firebase</span>
-                            <span>JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 7 -->
-                <div class="project-card" id="project-7">
-                    <div class="project-image">
-                        <img src="assets/images/arcane-academy.jpg" alt="Arcane Kingdom Academy Logo">
-                        <div class="project-overlay">
-                            <a href="https://vignesh-svk24.github.io/Arcane-Kingdom/" class="project-link" target="_blank" rel="noopener noreferrer" data-project="7">
-                                <i class="fas fa-external-link-alt"></i>
-                                <span>Visit Live Site</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Arcane Kingdom Academy</h3>
-                        <p>A premium cinematic RPG wizard academy experience featuring custom spell-crafting, live AI wizards, and interactive lore archives.</p>
-                        <div class="project-tags">
-                            <span>Vanilla JS</span>
-                            <span>Web Audio API</span>
-                            <span>Gemini AI</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 8 -->
-                <div class="project-card" id="project-8">
-                    <div class="project-image bg-light">
-                        <img src="assets/images/quantum-learn.jpg" alt="Quantum Learn AI Logo">
-                        <div class="project-overlay">
-                            <a href="https://vignesh-svk24.github.io/AI-Quantum-Algorithm/" class="project-link" target="_blank" rel="noopener noreferrer" data-project="8">
-                                <i class="fas fa-external-link-alt"></i>
-                                <span>Visit Live Site</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Quantum Learn AI</h3>
-                        <p>An interactive quantum algorithm learning platform featuring 3D Bloch sphere visualizers, circuit workbench, and context-aware AI tutoring.</p>
-                        <div class="project-tags">
-                            <span>React</span>
-                            <span>Qiskit</span>
-                            <span>Python</span>
-                            <span>Groq AI</span>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
