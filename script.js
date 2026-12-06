@@ -588,15 +588,17 @@ function initProjectsRadialCarousel() {
         if (w <= 768) {
             return {
                 maxVisible: 1,
-                xStep1: Math.min(w * 0.48, 175),
-                xStep2: 260,
-                zStep1: -115,
-                zStep2: -240,
-                rot1: 18,
-                rot2: 30,
-                scale1: 0.82,
-                scale2: 0.66,
-                op1: 0.52,
+                xStep1: Math.min(w * 0.46, 175),
+                xStep2: 250,
+                yStep1: 14,
+                yStep2: 36,
+                zStep1: -145,
+                zStep2: -310,
+                rot1: 28,
+                rot2: 48,
+                scale1: 0.80,
+                scale2: 0.64,
+                op1: 0.55,
                 op2: 0,
                 dragWidth: 220
             };
@@ -605,13 +607,15 @@ function initProjectsRadialCarousel() {
             return {
                 maxVisible: 1,
                 xStep1: 220,
-                xStep2: 350,
-                zStep1: -125,
-                zStep2: -270,
-                rot1: 22,
-                rot2: 35,
-                scale1: 0.84,
-                scale2: 0.68,
+                xStep2: 340,
+                yStep1: 16,
+                yStep2: 44,
+                zStep1: -165,
+                zStep2: -360,
+                rot1: 32,
+                rot2: 52,
+                scale1: 0.83,
+                scale2: 0.66,
                 op1: 0.74,
                 op2: 0,
                 dragWidth: 260
@@ -619,16 +623,18 @@ function initProjectsRadialCarousel() {
         }
         return {
             maxVisible: 2,
-            xStep1: 245,
-            xStep2: 435,
-            zStep1: -135,
-            zStep2: -280,
-            rot1: 22,
-            rot2: 38,
-            scale1: 0.85,
-            scale2: 0.70,
+            xStep1: 255,
+            xStep2: 420,
+            yStep1: 16,
+            yStep2: 48,
+            zStep1: -175,
+            zStep2: -390,
+            rot1: 34,
+            rot2: 56,
+            scale1: 0.84,
+            scale2: 0.68,
             op1: 0.82,
-            op2: 0.45,
+            op2: 0.48,
             dragWidth: 280
         };
     }
@@ -650,7 +656,7 @@ function initProjectsRadialCarousel() {
 
             if (abs <= 1) {
                 tx = offset * cfg.xStep1;
-                ty = abs * 10;
+                ty = abs * cfg.yStep1;
                 tz = abs * cfg.zStep1;
                 ry = -offset * cfg.rot1;
                 scale = 1 - abs * (1 - cfg.scale1);
@@ -658,17 +664,17 @@ function initProjectsRadialCarousel() {
             } else if (abs <= 2) {
                 const t = abs - 1;
                 tx = sign * (cfg.xStep1 + t * (cfg.xStep2 - cfg.xStep1));
-                ty = 10 + t * 16;
+                ty = cfg.yStep1 + t * (cfg.yStep2 - cfg.yStep1);
                 tz = cfg.zStep1 + t * (cfg.zStep2 - cfg.zStep1);
                 ry = -sign * (cfg.rot1 + t * (cfg.rot2 - cfg.rot1));
                 scale = cfg.scale1 - t * (cfg.scale1 - cfg.scale2);
                 opacity = cfg.op1 - t * (cfg.op1 - cfg.op2);
             } else {
-                tx = sign * (cfg.xStep2 + 80);
-                ty = 36;
-                tz = -400;
-                ry = -sign * 46;
-                scale = 0.58;
+                tx = sign * (cfg.xStep2 + 70);
+                ty = cfg.yStep2 + 28;
+                tz = -560;
+                ry = -sign * 72;
+                scale = 0.55;
                 opacity = 0;
             }
 
