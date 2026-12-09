@@ -142,11 +142,12 @@
         </div>
     </section>
 
-    <!-- ======== ABOUT SECTION (Image 2 - "Who is Chad?" style) ======== -->
+    <!-- ======== ABOUT SECTION ======== -->
     <section id="about" class="section about-section">
         <div class="container">
             <div class="about-grid">
                 <div class="about-text" data-animate="fade-right">
+                    <span class="section-eyebrow">01 / Introduction</span>
                     <h2 class="section-title cursive-title">Who is Vignesh?</h2>
                     <p class="about-description">
                         I'm a creative developer with a passion for building beautiful, functional websites. 
@@ -171,16 +172,17 @@
                 </div>
                 <div class="about-image" data-animate="fade-left">
                     <div class="image-frame">
-                        <img src="assets/images/about-photo.jpg" alt="About Vignesh">
+                        <img src="assets/images/about-photo.jpg" alt="About Vignesh" loading="lazy">
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ======== BACKGROUND SECTION (Image 2 - "My Background" style) ======== -->
+    <!-- ======== BACKGROUND SECTION ======== -->
     <section id="background" class="section background-section">
         <div class="container">
+            <span class="section-eyebrow" data-animate="fade-up">02 / Background &amp; Capabilities</span>
             <h2 class="section-title" data-animate="fade-up">My Background</h2>
             <div class="timeline">
                 <div class="timeline-item" data-animate="fade-up" data-delay="0.1">
@@ -190,7 +192,7 @@
                     <div class="timeline-content">
                         <h3>Education</h3>
                         <ul>
-                            <li>B.Tech in Artificial Intelligence & Machine Learning</li>
+                            <li>B.Tech in Artificial Intelligence &amp; Machine Learning</li>
                             <li>Self learning using AI</li>
                             <li>AI Tool Explorer</li>
                         </ul>
@@ -198,16 +200,50 @@
                 </div>
                 <div class="timeline-item" data-animate="fade-up" data-delay="0.2">
                     <div class="timeline-icon">
-                        <i class="fas fa-briefcase"></i>
+                        <i class="fas fa-layer-group"></i>
                     </div>
                     <div class="timeline-content">
-                        <h3>Skills & Technologies</h3>
-                        <div class="skills-grid">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">HTML</span>
-                            <span class="skill-tag">CSS</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">Git</span>
+                        <h3>Skills &amp; Technologies</h3>
+                        <div class="skill-categories">
+                            <div class="skill-category-card">
+                                <h4><i class="fas fa-code"></i> Programming &amp; AI</h4>
+                                <div class="skills-grid">
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">TypeScript</span>
+                                    <span class="skill-tag">Qiskit</span>
+                                    <span class="skill-tag">Gemini AI</span>
+                                    <span class="skill-tag">Groq AI</span>
+                                </div>
+                            </div>
+                            <div class="skill-category-card">
+                                <h4><i class="fas fa-palette"></i> Frontend &amp; 3D</h4>
+                                <div class="skills-grid">
+                                    <span class="skill-tag">HTML</span>
+                                    <span class="skill-tag">CSS</span>
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">Three.js</span>
+                                    <span class="skill-tag">WebGL</span>
+                                    <span class="skill-tag">HTML5 Canvas</span>
+                                </div>
+                            </div>
+                            <div class="skill-category-card">
+                                <h4><i class="fas fa-server"></i> Backend &amp; Real-time</h4>
+                                <div class="skills-grid">
+                                    <span class="skill-tag">Node.js</span>
+                                    <span class="skill-tag">Socket.io</span>
+                                    <span class="skill-tag">Colyseus</span>
+                                    <span class="skill-tag">Firebase</span>
+                                </div>
+                            </div>
+                            <div class="skill-category-card">
+                                <h4><i class="fas fa-wrench"></i> Tools &amp; Mobile</h4>
+                                <div class="skills-grid">
+                                    <span class="skill-tag">Git</span>
+                                    <span class="skill-tag">Capacitor</span>
+                                    <span class="skill-tag">Web Audio API</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -217,12 +253,24 @@
                     </div>
                     <div class="timeline-content">
                         <h3>What I Do</h3>
-                        <ul>
-                            <li>Coding using AI tools</li>
-                            <li>Full Stack Developer</li>
-                            <li>Interactive UI/UX Design</li>
-                            <li>Game Development</li>
-                        </ul>
+                        <div class="capabilities-grid">
+                            <div class="capability-card">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                                <span>Coding using AI tools</span>
+                            </div>
+                            <div class="capability-card">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Full Stack Developer</span>
+                            </div>
+                            <div class="capability-card">
+                                <i class="fas fa-bezier-curve"></i>
+                                <span>Interactive UI/UX Design</span>
+                            </div>
+                            <div class="capability-card">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Game Development</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -232,6 +280,7 @@
     <!-- ======== PROJECTS SECTION (3D Radial Card Carousel) ======== -->
     <section id="projects" class="section projects-section">
         <div class="container">
+            <span class="section-eyebrow" data-animate="fade-up">03 / Featured Showcase</span>
             <h2 class="section-title cursive-title" data-animate="fade-up">My Projects</h2>
             <div class="radial-carousel" id="projectsCarousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="My Projects 3D Radial Carousel" data-animate="fade-up" data-delay="0.2">
                 <button type="button" class="radial-nav-btn radial-prev" id="carouselPrev" aria-label="Previous project">
@@ -451,115 +500,134 @@
         </div>
     </section>
 
-    <!-- ======== QUOTE SECTION (Image 2 style) ======== -->
+    <!-- ======== QUOTE SECTION ======== -->
     <section class="section quote-section">
         <div class="container">
             <blockquote class="featured-quote" data-animate="fade-up">
+                <span class="quote-mark" aria-hidden="true">&ldquo;</span>
                 <p>Code speaks where<br>words are unable<br>to explain.</p>
             </blockquote>
         </div>
     </section>
 
-    <!-- ======== MY WORK SECTION ======== -->
+    <!-- ======== MY WORK SECTION (Liquid Glass Gallery) ======== -->
     <section id="more-work" class="section more-work-section">
         <div class="container">
-            <h2 class="section-title cursive-title" data-animate="fade-up">My Work</h2>
-            <div class="more-work-grid" data-animate="fade-up" data-delay="0.2">
-                <div class="work-card" id="work-space-colony">
-                    <div class="work-image">
-                        <a href="https://space-colony-frontier-two.vercel.app" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
-                            <img src="assets/images/space-colony-frontier.jpg" alt="Space Colony: Frontier">
-                        </a>
+            <div class="work-header-row" data-animate="fade-up">
+                <div>
+                    <span class="section-eyebrow">04 / Completed Works</span>
+                    <h2 class="section-title cursive-title">My Work</h2>
+                </div>
+                <div class="liquid-nav-controls">
+                    <button type="button" class="liquid-nav-btn" id="workPrev" aria-label="Previous work">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button type="button" class="liquid-nav-btn" id="workNext" aria-label="Next work">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="liquid-carousel-viewport" id="workViewport" data-animate="fade-up" data-delay="0.2">
+                <div class="more-work-grid liquid-glass-track" id="workTrack">
+                    <div class="work-card liquid-glass-card" id="work-space-colony">
+                        <div class="work-image">
+                            <a href="https://space-colony-frontier-two.vercel.app" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
+                                <img src="assets/images/space-colony-frontier.jpg" alt="Space Colony: Frontier" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="work-info">
+                            <h4>Space Colony: Frontier</h4>
+                            <p>3D Space Combat Simulator</p>
+                            <a href="https://space-colony-frontier-two.vercel.app" class="work-link" target="_blank" rel="noopener noreferrer">
+                                Play Now <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
                     </div>
-                    <div class="work-info">
-                        <h4>Space Colony: Frontier</h4>
-                        <p>3D Space Combat Simulator</p>
-                        <a href="https://space-colony-frontier-two.vercel.app" class="work-link" target="_blank" rel="noopener noreferrer">
-                            Play Now <i class="fas fa-arrow-right"></i>
-                        </a>
+                    <div class="work-card liquid-glass-card" id="work-4">
+                        <div class="work-image">
+                            <img src="assets/images/mystery-word.jpg" alt="Mystery Word Game" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Mystery Word Game</h4>
+                            <p>Interactive detective game</p>
+                            <a href="https://svk-mystery-word-game.onrender.com" class="work-link" target="_blank" rel="noopener noreferrer">
+                                Visit <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="work-card liquid-glass-card" id="work-familynest">
+                        <div class="work-image">
+                            <img src="assets/images/familynest-logo.jpg" alt="Family Nest App" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Family Nest</h4>
+                            <p>Family Management App</p>
+                            <a href="assets/FamilyNest.apk" class="work-link" download="FamilyNest.apk">
+                                Download <i class="fas fa-download"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="work-card liquid-glass-card" id="work-6">
+                        <div class="work-image">
+                            <img src="assets/images/home_bg.jpg" alt="Jurassic Dino Run" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Jurassic Dino Run</h4>
+                            <p>Prehistoric endless runner</p>
+                            <a href="https://vignesh-svk24.github.io/Dino-Game-/" class="work-link" target="_blank" rel="noopener noreferrer">
+                                Visit <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="work-card liquid-glass-card" id="work-7">
+                        <div class="work-image">
+                            <img src="assets/wood_bg.jpg" alt="Tic-Tac-Toe Premium" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Tic-Tac-Toe Premium</h4>
+                            <p>Realistic Wooden Game</p>
+                            <a href="https://tic-tac-toe-svk.onrender.com/" class="work-link" target="_blank" rel="noopener noreferrer">
+                                Visit <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="work-card liquid-glass-card" id="work-8">
+                        <div class="work-image">
+                            <img src="assets/images/arcane-academy.jpg" alt="Arcane Kingdom Academy" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Arcane Kingdom Academy</h4>
+                            <p>Cinematic Web RPG &amp; AI Wizard</p>
+                            <a href="https://vignesh-svk24.github.io/Arcane-Kingdom/" class="work-link" target="_blank" rel="noopener noreferrer">
+                                Visit <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="work-card liquid-glass-card" id="work-9">
+                        <div class="work-image bg-light">
+                            <img src="assets/images/quantum-learn.jpg" alt="Quantum Learn AI" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Quantum Learn AI</h4>
+                            <p>Interactive Quantum Algorithm Platform</p>
+                            <a href="https://vignesh-svk24.github.io/AI-Quantum-Algorithm/" class="work-link" target="_blank" rel="noopener noreferrer">
+                                Visit <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-                <div class="work-card" id="work-4">
-                    <div class="work-image">
-                        <img src="assets/images/mystery-word.jpg" alt="Mystery Word Game">
-                    </div>
-                    <div class="work-info">
-                        <h4>Mystery Word Game</h4>
-                        <p>Interactive detective game</p>
-                        <a href="https://svk-mystery-word-game.onrender.com" class="work-link" target="_blank" rel="noopener noreferrer">
-                            Visit <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="work-card" id="work-familynest">
-                    <div class="work-image">
-                        <img src="assets/images/familynest-logo.jpg" alt="Family Nest App">
-                    </div>
-                    <div class="work-info">
-                        <h4>Family Nest</h4>
-                        <p>Family Management App</p>
-                        <a href="assets/FamilyNest.apk" class="work-link" download="FamilyNest.apk">
-                            Download <i class="fas fa-download"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="work-card" id="work-6">
-                    <div class="work-image">
-                        <img src="assets/images/home_bg.jpg" alt="Jurassic Dino Run">
-                    </div>
-                    <div class="work-info">
-                        <h4>Jurassic Dino Run</h4>
-                        <p>Prehistoric endless runner</p>
-                        <a href="https://vignesh-svk24.github.io/Dino-Game-/" class="work-link" target="_blank" rel="noopener noreferrer">
-                            Visit <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="work-card" id="work-7">
-                    <div class="work-image">
-                        <img src="assets/wood_bg.jpg" alt="Tic-Tac-Toe Premium">
-                    </div>
-                    <div class="work-info">
-                        <h4>Tic-Tac-Toe Premium</h4>
-                        <p>Realistic Wooden Game</p>
-                        <a href="https://tic-tac-toe-svk.onrender.com/" class="work-link" target="_blank" rel="noopener noreferrer">
-                            Visit <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="work-card" id="work-8">
-                    <div class="work-image">
-                        <img src="assets/images/arcane-academy.jpg" alt="Arcane Kingdom Academy">
-                    </div>
-                    <div class="work-info">
-                        <h4>Arcane Kingdom Academy</h4>
-                        <p>Cinematic Web RPG & AI Wizard</p>
-                        <a href="https://vignesh-svk24.github.io/Arcane-Kingdom/" class="work-link" target="_blank" rel="noopener noreferrer">
-                            Visit <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="work-card" id="work-9">
-                    <div class="work-image bg-light">
-                        <img src="assets/images/quantum-learn.jpg" alt="Quantum Learn AI">
-                    </div>
-                    <div class="work-info">
-                        <h4>Quantum Learn AI</h4>
-                        <p>Interactive Quantum Algorithm Platform</p>
-                        <a href="https://vignesh-svk24.github.io/AI-Quantum-Algorithm/" class="work-link" target="_blank" rel="noopener noreferrer">
-                            Visit <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
-    <!-- ======== CONTACT SECTION (Image 2 - "Reach Out to Me" style) ======== -->
+    <!-- ======== CONTACT SECTION ======== -->
     <section id="contact" class="section contact-section">
         <div class="container">
+            <span class="section-eyebrow" data-animate="fade-up">05 / Get In Touch</span>
             <h2 class="section-title cursive-title" data-animate="fade-up">Reach Out<br>to Me</h2>
+            <p class="contact-lead" data-animate="fade-up" data-delay="0.1">
+                Have an idea, web experience, AI experiment, or interactive game in mind? Let&rsquo;s build something memorable together.
+            </p>
             <div class="contact-grid" data-animate="fade-up" data-delay="0.2">
                 <div class="contact-item">
                     <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
@@ -582,6 +650,11 @@
                     <i class="fas fa-handshake"></i>
                     <span>Let's collaborate</span>
                 </a>
+                <div class="contact-socials">
+                    <a href="https://github.com/Vignesh-SVK24" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/vignesh-s-442081373?utm_source=share_via&utm_content=profile&utm_medium=member_android" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/vignesh_svk24?igsh=MWJjdjZydDV1OWg3ag==" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                </div>
             </div>
         </div>
     </section>
@@ -589,7 +662,7 @@
     <!-- ======== FOOTER ======== -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Vignesh. All rights reserved.</p>
+            <p>&copy; 2026 Vignesh &middot; SVK Creationz. All rights reserved.</p>
         </div>
     </footer>
 

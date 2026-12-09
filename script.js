@@ -823,9 +823,34 @@ function initProjectsRadialCarousel() {
     updateCarousel(0);
 }
 
+// ===== MY WORK LIQUID GLASS CAROUSEL =====
+function initLiquidWorkCarousel() {
+    const viewport = document.getElementById('workViewport');
+    const prevBtn = document.getElementById('workPrev');
+    const nextBtn = document.getElementById('workNext');
+    if (!viewport) return;
+
+    const getScrollStep = () => {
+        const card = viewport.querySelector('.liquid-glass-card');
+        return card ? card.offsetWidth + 24 : 304;
+    };
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            viewport.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            viewport.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+        });
+    }
+}
+
 // Initialize 3D Engine & Carousel on DOMContentLoaded
 window.addEventListener('DOMContentLoaded', () => {
     initProjectsRadialCarousel();
+    initLiquidWorkCarousel();
     initCard3DTilt();
     initHero3DParallax();
     try {
