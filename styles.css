@@ -1327,11 +1327,19 @@ img { max-width: 100%; display: block; }
     .nav-logo-v { font-size: 1.35rem; }
     .hero-section { min-height: 100svh; min-height: 100dvh; }
     .hero-editorial-stage { min-height: 100svh; min-height: 100dvh; height: 100dvh; }
-    .hero-editorial-typo { margin-top: -12vh; padding: 0 4%; }
+    .hero-editorial-typo { margin-top: -16vh; padding: 0 4%; }
     .title-line { font-size: clamp(3.1rem, 16vw, 5.8rem); }
     .hero-role { font-size: clamp(0.68rem, 2.5vw, 1rem); letter-spacing: 0.1em; }
-    .hero-portrait { height: clamp(235px, 42vh, 350px); bottom: 0; }
-    .hero-bottom-bar { bottom: calc(3.8rem + env(safe-area-inset-bottom, 0px)); gap: 0.85rem; }
+    .hero-portrait {
+        top: 50%;
+        bottom: auto;
+        height: clamp(250px, 40vh, 345px);
+        transform: translate(-50%, calc(-46% + 28px));
+    }
+    .hero-section.hero-revealed .hero-portrait {
+        transform: translate(-50%, -46%);
+    }
+    .hero-bottom-bar { bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px)); gap: 0.85rem; }
     .liquid-carousel-viewport { -webkit-overflow-scrolling: touch; }
     .section-title { font-size: 1.85rem; margin-bottom: 1.8rem; }
     .contact-grid {
@@ -1426,7 +1434,11 @@ img { max-width: 100%; display: block; }
     .container { padding: 0 0.85rem; }
     .title-line { font-size: clamp(2.65rem, 15.5vw, 4.2rem); }
     .hero-role { font-size: 0.62rem; letter-spacing: 0.08em; }
-    .hero-portrait { height: clamp(220px, 40vh, 300px); bottom: 0; }
+    .hero-portrait {
+        top: 50%;
+        bottom: auto;
+        height: clamp(235px, 38vh, 310px);
+    }
     .image-frame { width: 220px; height: 280px; }
 
     /* "My Projects" 3D Radial Carousel on Small Phones */
