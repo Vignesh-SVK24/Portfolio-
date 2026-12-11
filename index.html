@@ -51,17 +51,30 @@
     <div class="cursor" id="cursor"></div>
     <div class="cursor-follower" id="cursor-follower"></div>
 
-    <!-- ======== 3D THREE.JS CANVAS BACKGROUND ======== -->
-    <canvas id="bg-3d-canvas"></canvas>
+    <!-- ======== FLOATING "V" LOGO NAV TOGGLE ======== -->
+    <button type="button" class="nav-logo-toggle" id="navLogoToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="nav-logo-v">V</span>
+    </button>
+    <div class="nav-backdrop" id="navBackdrop"></div>
 
-    <!-- ======== HERO SECTION (Editorial Layered Style) ======== -->
+    <!-- ======== HERO SECTION (Full-Screen Editorial Layered Style) ======== -->
     <section id="hero" class="hero-section">
+        <!-- Layer 1: Full-Screen Background -->
+        <div class="hero-bg-full">
+            <img src="assets/images/hero-bg.png" alt="Scenic background" class="hero-bg-img">
+            <div class="hero-bg-vignette"></div>
+        </div>
 
-        <!-- Side Navigation -->
-        <nav class="side-nav" id="sideNav">
-            <div class="logo">
-                <span class="logo-icon"><img src="assets/images/logo.jpg" alt="Vignesh Logo" class="logo-img"></span>
-                <span class="logo-text">vignesh</span>
+        <!-- Side Navigation (Hidden inside "V" logo by default) -->
+        <nav class="side-nav" id="sideNav" aria-label="Primary Navigation">
+            <div class="side-nav-header">
+                <div class="logo">
+                    <span class="logo-icon"><img src="assets/images/logo.jpg" alt="Vignesh Logo" class="logo-img"></span>
+                    <span class="logo-text">vignesh</span>
+                </div>
+                <button type="button" class="side-nav-close" id="sideNavClose" aria-label="Close navigation menu">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
             <ul class="nav-links">
                 <li><a href="#hero" class="nav-link active" data-section="hero">HOME</a></li>
@@ -79,38 +92,24 @@
             </div>
         </nav>
 
-        <!-- Mobile Nav Toggle -->
-        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <!-- Hero Content (Editorial Layered Composition) -->
+        <!-- Hero Content (Full-Screen Editorial Layered Composition) -->
         <div class="hero-editorial-stage">
-            <div class="hero-frame-wrap">
-                <div class="hero-bg-card">
-                    <img src="assets/images/hero-bg.png" alt="Scenic background" class="hero-bg-img">
-                    <div class="hero-bg-vignette"></div>
-
-                    <!-- Layer 2: Oversized PortFolio Heading & Roles (behind foreground portrait) -->
-                    <div class="hero-editorial-typo">
-                        <h1 class="hero-title" aria-label="PortFolio">
-                            <span class="hero-title-mask">
-                                <span class="title-line">PortFolio</span>
-                            </span>
-                        </h1>
-                        <div class="hero-role-row">
-                            <span class="hero-role hero-role-left">WEB DEVELOPER</span>
-                            <span class="hero-role hero-role-right">CREATIVE DESIGNER</span>
-                        </div>
-                    </div>
+            <!-- Layer 2: Oversized PortFolio Heading & Roles (behind foreground portrait) -->
+            <div class="hero-editorial-typo">
+                <h1 class="hero-title" aria-label="PortFolio">
+                    <span class="hero-title-mask">
+                        <span class="title-line">PortFolio</span>
+                    </span>
+                </h1>
+                <div class="hero-role-row">
+                    <span class="hero-role hero-role-left">WEB DEVELOPER</span>
+                    <span class="hero-role hero-role-right">CREATIVE DESIGNER</span>
                 </div>
+            </div>
 
-                <!-- Layer 3: Foreground Personal Photograph Cutout -->
-                <div class="hero-portrait">
-                    <img src="assets/images/hero-cutout.png" alt="Vignesh portrait">
-                </div>
+            <!-- Layer 3: Foreground Personal Photograph Cutout -->
+            <div class="hero-portrait">
+                <img src="assets/images/hero-cutout.png" alt="Vignesh portrait">
             </div>
 
             <!-- Tagline & Primary CTA -->
@@ -149,6 +148,10 @@
                 <div class="about-text" data-animate="fade-right">
                     <span class="section-eyebrow">01 / Introduction</span>
                     <h2 class="section-title cursive-title">Who is Vignesh?</h2>
+                    <div class="founder-credit-badge">
+                        <img src="assets/images/vyom-techz.jpg" alt="Vyom Technologiez Logo" class="founder-credit-icon" loading="lazy">
+                        <span>Founder of Vyom Technologiez</span>
+                    </div>
                     <p class="about-description">
                         I'm a creative developer with a passion for building beautiful, functional websites. 
                         I specialize in crafting digital experiences that combine stunning visuals with 
@@ -157,7 +160,7 @@
                     </p>
                     <div class="about-stats">
                         <div class="stat-item">
-                            <span class="stat-number" data-count="7">0</span><span class="stat-plus">+</span>
+                            <span class="stat-number" data-count="8">0</span><span class="stat-plus">+</span>
                             <span class="stat-label">Projects</span>
                         </div>
                         <div class="stat-item">
@@ -288,8 +291,38 @@
                 </button>
                 <div class="radial-stage" id="radialStage">
                     <div class="radial-track" id="radialTrack">
+                        <!-- Project 0: Vyom Technologiez -->
+                        <article class="project-card" id="project-vyom" data-index="0">
+                            <div class="project-image bg-light">
+                                <a href="https://vyom-techz.vercel.app" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
+                                    <img src="assets/images/vyom-techz.jpg" alt="Vyom Technologiez Logo">
+                                    <div class="project-overlay">
+                                        <span class="project-link">
+                                            <i class="fas fa-external-link-alt"></i>
+                                            <span>Visit Company Site</span>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="project-info">
+                                <h3><a href="https://vyom-techz.vercel.app" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">Vyom Technologiez</a></h3>
+                                <p>Official company website for Vyom Technologiez — delivering modern software, AI solutions, and creative digital products.</p>
+                                <div class="project-tags">
+                                    <span>Company</span>
+                                    <span>Web</span>
+                                    <span>AI Solutions</span>
+                                </div>
+                                <div class="project-actions">
+                                    <a href="https://vyom-techz.vercel.app" class="project-action-btn" target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        <span>Visit Live Site</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
                         <!-- Project: Space Colony: Frontier -->
-                        <article class="project-card" id="project-space-colony" data-index="0">
+                        <article class="project-card" id="project-space-colony" data-index="1">
                             <div class="project-image">
                                 <a href="https://space-colony-frontier-two.vercel.app" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
                                     <img src="assets/images/space-colony-frontier.jpg" alt="Space Colony: Frontier 3D Combat Simulator Logo">
@@ -321,7 +354,7 @@
                         </article>
 
                         <!-- Project 1 -->
-                        <article class="project-card" id="project-1" data-index="1">
+                        <article class="project-card" id="project-1" data-index="2">
                             <div class="project-image">
                                 <img src="assets/images/mystery-word.jpg" alt="Mystery Word Game Logo">
                                 <div class="project-overlay">
@@ -349,7 +382,7 @@
                         </article>
 
                         <!-- Project 4 -->
-                        <article class="project-card" id="project-4" data-index="2">
+                        <article class="project-card" id="project-4" data-index="3">
                             <div class="project-image">
                                 <img src="assets/images/home_bg.jpg" alt="Jurassic Dino Run">
                                 <div class="project-overlay">
@@ -377,7 +410,7 @@
                         </article>
 
                         <!-- Project 5 -->
-                        <article class="project-card" id="project-5" data-index="3">
+                        <article class="project-card" id="project-5" data-index="4">
                             <div class="project-image">
                                 <img src="assets/wood_bg.jpg" alt="Tic-Tac-Toe by SVK Creationz">
                                 <div class="project-overlay">
@@ -405,7 +438,7 @@
                         </article>
 
                         <!-- Project 6 -->
-                        <article class="project-card" id="project-6" data-index="4">
+                        <article class="project-card" id="project-6" data-index="5">
                             <div class="project-image">
                                 <img src="assets/images/familynest-logo.jpg" alt="Family Nest App">
                                 <div class="project-overlay">
@@ -433,7 +466,7 @@
                         </article>
 
                         <!-- Project 7 -->
-                        <article class="project-card" id="project-7" data-index="5">
+                        <article class="project-card" id="project-7" data-index="6">
                             <div class="project-image">
                                 <img src="assets/images/arcane-academy.jpg" alt="Arcane Kingdom Academy Logo">
                                 <div class="project-overlay">
@@ -461,7 +494,7 @@
                         </article>
 
                         <!-- Project 8 -->
-                        <article class="project-card" id="project-8" data-index="6">
+                        <article class="project-card" id="project-8" data-index="7">
                             <div class="project-image bg-light">
                                 <img src="assets/images/quantum-learn.jpg" alt="Quantum Learn AI Logo">
                                 <div class="project-overlay">
@@ -529,6 +562,20 @@
             </div>
             <div class="liquid-carousel-viewport" id="workViewport" data-animate="fade-up" data-delay="0.2">
                 <div class="more-work-grid liquid-glass-track" id="workTrack">
+                    <div class="work-card liquid-glass-card" id="work-vyom">
+                        <div class="work-image bg-light">
+                            <a href="https://vyom-techz.vercel.app" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
+                                <img src="assets/images/vyom-techz.jpg" alt="Vyom Technologiez" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="work-info">
+                            <h4>Vyom Technologiez</h4>
+                            <p>Official Company Website</p>
+                            <a href="https://vyom-techz.vercel.app" class="work-link" target="_blank" rel="noopener noreferrer">
+                                Visit <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
                     <div class="work-card liquid-glass-card" id="work-space-colony">
                         <div class="work-image">
                             <a href="https://space-colony-frontier-two.vercel.app" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
@@ -662,12 +709,10 @@
     <!-- ======== FOOTER ======== -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Vignesh &middot; SVK Creationz. All rights reserved.</p>
+            <p>&copy; 2026 Vignesh &middot; Founder of Vyom Technologiez &middot; SVK Creationz. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Three.js (3D Graphics Engine) -->
-    <script src="assets/three.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

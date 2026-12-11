@@ -44,23 +44,52 @@ function animateHero() {
     }
 }
 
-// ===== MOBILE NAV =====
-const mobileToggle = document.getElementById('mobileNavToggle');
+// ===== "V" LOGO NAVIGATION DRAWER =====
+const navLogoToggle = document.getElementById('navLogoToggle');
 const sideNav = document.getElementById('sideNav');
-if (mobileToggle) {
-    mobileToggle.addEventListener('click', () => {
-        mobileToggle.classList.toggle('active');
-        sideNav.classList.toggle('open');
-    });
+const sideNavClose = document.getElementById('sideNavClose');
+const navBackdrop = document.getElementById('navBackdrop');
+
+function openSideNav() {
+    if (!sideNav) return;
+    sideNav.classList.add('open');
+    if (navLogoToggle) {
+        navLogoToggle.classList.add('active');
+        navLogoToggle.setAttribute('aria-expanded', 'true');
+    }
+    if (navBackdrop) navBackdrop.classList.add('open');
 }
-// Close nav on link click (mobile)
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-            mobileToggle.classList.remove('active');
-            sideNav.classList.remove('open');
+
+function closeSideNav() {
+    if (!sideNav) return;
+    sideNav.classList.remove('open');
+    if (navLogoToggle) {
+        navLogoToggle.classList.remove('active');
+        navLogoToggle.setAttribute('aria-expanded', 'false');
+    }
+    if (navBackdrop) navBackdrop.classList.remove('open');
+}
+
+if (navLogoToggle) {
+    navLogoToggle.addEventListener('click', () => {
+        if (sideNav && sideNav.classList.contains('open')) {
+            closeSideNav();
+        } else {
+            openSideNav();
         }
     });
+}
+if (sideNavClose) sideNavClose.addEventListener('click', closeSideNav);
+if (navBackdrop) navBackdrop.addEventListener('click', closeSideNav);
+
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => closeSideNav());
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sideNav && sideNav.classList.contains('open')) {
+        closeSideNav();
+    }
 });
 
 // ===== SCROLL ANIMATIONS =====
@@ -847,15 +876,10 @@ function initLiquidWorkCarousel() {
     }
 }
 
-// Initialize 3D Engine & Carousel on DOMContentLoaded
+// Initialize Carousels & Card Interactions on DOMContentLoaded
 window.addEventListener('DOMContentLoaded', () => {
     initProjectsRadialCarousel();
     initLiquidWorkCarousel();
     initCard3DTilt();
     initHero3DParallax();
-    try {
-        initThreeScene();
-    } catch (err) {
-        console.warn('3D scene initialization skipped:', err);
-    }
 });
