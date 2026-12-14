@@ -1393,9 +1393,12 @@ img { max-width: 100%; display: block; }
 
 /* ===== MY WORK — LIQUID GLASS GALLERY ===== */
 .more-work-section {
-    background: rgba(10, 10, 10, 0.85);
+    background: radial-gradient(circle at 82% 22%, rgba(123, 200, 229, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 18% 78%, rgba(232, 181, 104, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(16, 27, 58, 0.94) 0%, rgba(27, 39, 73, 0.94) 100%);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border-subtle);
 }
 .work-header-row {
     display: flex;
@@ -1416,11 +1419,11 @@ img { max-width: 100%; display: block; }
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(16, 27, 58, 0.82);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #fff;
+    border: 1.5px solid rgba(123, 200, 229, 0.32);
+    color: var(--color-cream);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1428,9 +1431,9 @@ img { max-width: 100%; display: block; }
     transition: all 0.25s ease;
 }
 .liquid-nav-btn:hover {
-    background: rgba(123, 200, 229, 0.18);
-    border-color: var(--accent-cyan);
-    color: var(--accent-cyan);
+    background: rgba(232, 181, 104, 0.2);
+    border-color: var(--color-amber);
+    color: var(--color-amber);
     transform: translateY(-2px);
 }
 .liquid-carousel-viewport {
@@ -1461,19 +1464,19 @@ img { max-width: 100%; display: block; }
     display: flex; flex-direction: column; align-items: center;
     padding: 1.5rem 1.35rem;
     border-radius: 20px;
-    background: linear-gradient(145deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%);
+    background: linear-gradient(145deg, rgba(38, 49, 75, 0.72) 0%, rgba(16, 27, 58, 0.86) 100%);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255,255,255,0.1);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(123, 200, 229, 0.2);
+    box-shadow: 0 12px 32px rgba(7, 12, 28, 0.5), inset 0 1px 0 rgba(255, 240, 210, 0.12);
     position: relative;
     transform-style: preserve-3d;
     will-change: transform;
 }
 .work-card.liquid-glass-card:hover {
-    border-color: rgba(123, 200, 229,0.45);
-    background: linear-gradient(145deg, rgba(123, 200, 229,0.1) 0%, rgba(255,255,255,0.03) 100%);
-    box-shadow: 0 18px 42px rgba(0,0,0,0.6), 0 0 24px rgba(123, 200, 229,0.14);
+    border-color: rgba(232, 181, 104, 0.52);
+    background: linear-gradient(145deg, rgba(49, 89, 165, 0.45) 0%, rgba(16, 27, 58, 0.9) 100%);
+    box-shadow: 0 18px 42px rgba(7, 12, 28, 0.72), 0 0 24px rgba(232, 181, 104, 0.16);
 }
 
 /* Dynamic 3D Specular Glare Reflection */
@@ -1522,23 +1525,26 @@ img { max-width: 100%; display: block; }
 }
 .work-link {
     margin-top: auto;
-    font-size: 0.84rem; font-weight: 600; color: var(--accent-cyan);
+    font-size: 0.84rem; font-weight: 700; color: var(--color-amber);
     display: inline-flex; align-items: center; gap: 0.45rem;
     padding: 0.48rem 1.05rem;
     border-radius: var(--radius-pill);
-    background: rgba(123, 200, 229,0.1);
-    border: 1px solid rgba(123, 200, 229,0.26);
+    background: rgba(232, 181, 104, 0.12);
+    border: 1px solid rgba(232, 181, 104, 0.35);
     transition: all 0.25s ease;
 }
 .work-link:hover {
-    background: var(--accent-cyan);
+    background: var(--gradient-cta);
     color: var(--color-midnight);
+    border-color: transparent;
     gap: 0.65rem;
 }
 
 /* ===== CONTACT ===== */
 .contact-section {
-    background: rgba(13, 13, 13, 0.88);
+    background: radial-gradient(circle at 20% 25%, rgba(241, 132, 136, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(123, 200, 229, 0.1) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(27, 39, 73, 0.94) 0%, rgba(16, 27, 58, 0.98) 100%);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-top: 1px solid var(--border-subtle);
@@ -1628,8 +1634,13 @@ img { max-width: 100%; display: block; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.4rem;
+    gap: 1.15rem;
     text-align: center;
+}
+.contact-cta-note {
+    font-size: 0.96rem;
+    color: var(--color-light);
+    max-width: 520px;
 }
 .collab-btn {
     display: inline-flex; align-items: center; gap: 0.8rem;
