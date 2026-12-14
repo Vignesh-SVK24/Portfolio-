@@ -1,35 +1,36 @@
-# DESIGN SYSTEM — ANIME GOLDEN HOUR / SUNSET PORTFOLIO
+# DESIGN SYSTEM — COSMIC LATTE & ANIME GOLDEN HOUR PORTFOLIO
 
-A cohesive, warm, anime-inspired evening / golden-hour sunset visual design system built for Vignesh's developer portfolio (`https://vignesh24portfolio.netlify.app/`). Combines Japanese anime sunset lighting, cel-shaded crispness, and warm espresso frosted-glass surfaces with professional typography and accessibility.
+A cohesive, warm **Cosmic Latte (`#FFF8E7`)** and **anime golden-hour sunset** visual design system built for Vignesh's developer portfolio (`https://vignesh24portfolio.netlify.app/`). Combines a bright Cosmic Latte editorial canvas with Japanese anime sunset lighting, cel-shaded crispness, and warm espresso typography.
 
 ---
 
 ## 1. Colour Palette & Design Tokens
 
-### Primary Dark Canvas & Surfaces
+### Primary Canvas & Surfaces
 | Token | Hex | Role |
 |---|---|---|
-| `--color-midnight` | `#241713` | Dark espresso primary canvas & dark section backgrounds |
-| `--color-slate` | `#38231E` | Deep evening brown elevated panels, alternating surfaces & nav drawer |
-| `--color-royal` | `#8F302B` | Deep crimson horizon depth & interactive hover surfaces |
+| `--bg-primary` | `#FFF8E7` | **Cosmic Latte** primary canvas & section backgrounds |
+| `--bg-secondary` | `#F4EAD2` | Warm Latte Cream alternating section surfaces & footer |
+| `--color-panel-bg` | `#FFFBF0` | Soft Latte Card & panel surface |
+| `--text-primary` | `#241713` | Dark Espresso high-contrast headings & body text |
+| `--text-muted` | `#5C3D31` | Warm Umber secondary text & captions |
 
-### Sunset & Accent Palette
+### Golden-Hour Sunset Accents
 | Token | Hex | Role |
 |---|---|---|
-| `--color-electric-cyan` | `#FFD65A` | Warm sunset yellow highlights & top-tier golden accents |
-| `--color-amber` | `#F5A623` | Golden amber primary accent, active indicators & CTA gradients |
-| `--color-lavender` | `#E87932` | Burnt orange secondary category accents & warm transitions |
+| `--color-electric-cyan` | `#FFD65A` | Warm sunset yellow highlights & primary CTA start |
+| `--color-amber` | `#F5A623` | Golden amber primary accent, active indicators & borders |
+| `--color-lavender` | `#E87932` | Burnt orange secondary category accents & hover states |
 | `--color-coral` | `#C94B35` | Sunset red highlights, quote emphasis & validation states |
-| `--color-cream` | `#FFF1D6` | Warm cream high-contrast headings & body text |
-| `--color-light` | `#E8D5BA` | Warm muted sand secondary text |
+| `--color-royal` | `#8F302B` | Deep crimson horizon depth inside the hero sunset card |
 
 ### Gradients & Surfaces
 - `--gradient-cta`: `linear-gradient(135deg, #FFD65A 0%, #F5A623 100%)`
 - `--gradient-cta-hover`: `linear-gradient(135deg, #E87932 0%, #C94B35 100%)`
-- `--surface-glass`: `rgba(56, 35, 30, 0.62)` with `backdrop-filter: blur(18px)`
-- `--surface-glass-hover`: `rgba(143, 48, 43, 0.36)`
-- `--shadow-cel`: `4px 6px 0 rgba(36, 23, 19, 0.85)` (subtle cel-shaded offset depth)
-- `--shadow-elevated`: `0 18px 42px rgba(18, 10, 8, 0.65)`
+- `--surface-glass`: `rgba(255, 251, 240, 0.88)` with `backdrop-filter: blur(18px)`
+- `--surface-glass-hover`: `rgba(245, 166, 35, 0.14)`
+- `--shadow-cel`: `4px 6px 0 rgba(232, 121, 50, 0.16)` (subtle warm cel-shaded offset depth)
+- `--shadow-elevated`: `0 18px 42px rgba(74, 48, 38, 0.1)`
 
 ---
 
@@ -43,10 +44,11 @@ A cohesive, warm, anime-inspired evening / golden-hour sunset visual design syst
 
 ## 3. Component & Visual Language Rules
 
-- **Navigation**: Collapsible `"V"` monogram toggle opening a translucent Dark Espresso drawer (`#241713` + `backdrop-filter: blur(20px)`) with Golden Amber active indicator lines.
-- **Sections**: Alternating Dark Espresso (`#241713`) and Deep Evening Brown (`#38231E`) surfaces separated by subtle amber borders and faint warm halftone dot textures.
-- **Cards**: Crisp `1.5px` borders (`--border-subtle` / `--border-accent`), rounded corners (`--radius-card: 18px`), and sunset-tinted category accents (Sunset Yellow, Golden Amber, Burnt Orange, Sunset Red).
-- **Buttons**: Pill-shaped primary CTAs (`--radius-pill`) with `--gradient-cta` fill, dark espresso label for high contrast, and smooth `--gradient-cta-hover` transition.
+- **Navigation**: Collapsible `"V"` monogram toggle opening a translucent Cosmic Latte drawer (`#FFF8E7` + `backdrop-filter: blur(22px)`) with Golden Amber / Sunset Red active indicator lines.
+- **Sections**: Alternating Cosmic Latte (`#FFF8E7`) and Warm Latte Cream (`#F4EAD2`) surfaces separated by subtle warm borders and faint golden dot textures.
+- **Hero Frame**: The rounded anime golden-hour sunset hero card (`.hero-bg-card`) sits framed on the Cosmic Latte canvas with `#FFF8E7` `PortFolio` typography and foreground portrait.
+- **Cards**: Crisp `1.5px` borders (`--border-subtle` / `--border-accent`), rounded corners (`--radius-card: 18px`), and sunset-tinted category accents.
+- **Buttons**: Pill-shaped primary CTAs (`--radius-pill`) with `--gradient-cta` fill, dark espresso label (`#241713`), and smooth `--gradient-cta-hover` transition.
 - **Accessibility**: Visible `:focus-visible` outline (`2px solid var(--color-amber)`), `44×44px` minimum touch targets on mobile, and full `prefers-reduced-motion: reduce` support.
 
 ---
