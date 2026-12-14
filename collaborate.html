@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#101B3A">
-    <meta name="description" content="Collaborate with Vignesh (Vyom TechnologieZ) on websites, web apps, AI agents, and interactive digital experiences.">
-    <title>Let's Collaborate | Vignesh — PortFolio</title>
-    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
-    <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+    <meta name="description" content="Collaborate with Vyom TechnologieZ — Imagine Beyond Limits. Submit your project brief for websites, web apps, mobile apps, and AI agent development.">
+    <title>Collaborate | Vyom TechnologieZ — Imagine Beyond Limits</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/vyom-techz.jpg">
+    <link rel="apple-touch-icon" href="assets/images/vyom-techz.jpg">
 
     <!-- ======== SECURITY HEADERS ======== -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -35,110 +35,334 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="collab-page">
-    <main class="collab-shell">
-        <a href="index.html#contact" class="collab-back-link">
-            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-            <span>Back to PortFolio</span>
-        </a>
-
-        <section class="collab-card" aria-labelledby="collabHeading">
-            <header class="collab-header">
-                <span class="section-eyebrow">Vyom TechnologieZ &bull; Client Inquiry</span>
-                <h1 class="section-title cursive-title" id="collabHeading">
-                    Let&rsquo;s Collaborate
-                    <span class="anime-flourish" aria-hidden="true"><i class="fas fa-sparkles"></i></span>
-                </h1>
-                <p class="collab-subtitle">
-                    Share your project details below to build modern websites, web applications, or AI-powered digital experiences together.
-                </p>
-            </header>
-
-            <form
-                class="collab-form"
-                id="collaborateForm"
-                name="collaborate"
-                method="POST"
-                data-netlify="true"
-                netlify-honeypot="bot-field"
-            >
-                <input type="hidden" name="form-name" value="collaborate">
-                <div class="honeypot-field" aria-hidden="true">
-                    <label for="botField">Leave this empty</label>
-                    <input id="botField" name="bot-field" type="text" tabindex="-1" autocomplete="off">
+    <!-- ======== TOP NAVIGATION ======== -->
+    <header class="collab-topbar">
+        <div class="container collab-topbar-inner">
+            <a href="https://vyom-techz.vercel.app" class="collab-brand" target="_blank" rel="noopener noreferrer">
+                <img src="assets/images/vyom-techz.jpg" alt="Vyom TechnologieZ Logo" class="collab-brand-logo">
+                <div>
+                    <span class="collab-brand-name">Vyom TechnologieZ</span>
+                    <span class="collab-brand-tag">Imagine Beyond Limits.</span>
                 </div>
+            </a>
+            <a href="index.html" class="collab-back-pill">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>Back to Portfolio</span>
+            </a>
+        </div>
+    </header>
 
-                <div class="form-group">
-                    <label for="clientName">Client Name <span class="required-star" aria-hidden="true">*</span></label>
-                    <input
-                        id="clientName"
-                        name="name"
-                        type="text"
-                        placeholder="Enter your name"
-                        required
-                        aria-required="true"
-                        autocomplete="name"
-                    >
+    <main class="collab-main">
+        <!-- ======== HERO / INTRODUCTION ======== -->
+        <section class="collab-hero">
+            <div class="container">
+                <div class="collab-hero-panel">
+                    <svg class="collab-hero-sky" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="collabSun" cx="82%" cy="40%" r="45%">
+                                <stop offset="0%" stop-color="#FFF0D2" stop-opacity="0.55" />
+                                <stop offset="45%" stop-color="#E8B568" stop-opacity="0.25" />
+                                <stop offset="100%" stop-color="#101B3A" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <circle cx="960" cy="120" r="220" fill="url(#collabSun)" />
+                        <circle cx="150" cy="70" r="2.2" fill="#FFF0D2" opacity="0.75" />
+                        <circle cx="320" cy="48" r="1.8" fill="#7BC8E5" opacity="0.7" />
+                        <circle cx="620" cy="65" r="2.4" fill="#A99BEB" opacity="0.7" />
+                        <path d="M-20 265 C90 215, 220 230, 320 205 C420 180, 520 210, 620 250 L-20 265 Z" fill="rgba(123, 200, 229, 0.12)" />
+                        <path d="M640 280 C760 225, 890 240, 990 210 C1080 185, 1160 215, 1230 255 L640 280 Z" fill="rgba(232, 181, 104, 0.12)" />
+                    </svg>
+                    <div class="collab-hero-content">
+                        <span class="section-eyebrow">Vyom TechnologieZ &bull; Official Freelance Services</span>
+                        <h1 class="collab-hero-title">Let&rsquo;s Build Something Extraordinary</h1>
+                        <p class="collab-hero-lead">
+                            Every great digital experience starts with an idea. Tell me what you have in mind, and let&rsquo;s turn it into reality.
+                        </p>
+                    </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="form-group">
-                    <label for="clientPhone">Phone Number <span class="required-star" aria-hidden="true">*</span></label>
-                    <input
-                        id="clientPhone"
-                        name="phone"
-                        type="tel"
-                        placeholder="+91 00000 00000"
-                        required
-                        aria-required="true"
-                        autocomplete="tel"
-                    >
+        <!-- ======== SERVICE SELECTION & ENQUIRY FORM ======== -->
+        <section class="collab-form-section">
+            <div class="container">
+                <form
+                    class="collab-workspace"
+                    id="collaborateForm"
+                    name="collaborate"
+                    method="POST"
+                    action="/"
+                    data-netlify="true"
+                    netlify-honeypot="bot-field"
+                    novalidate
+                >
+                    <input type="hidden" name="form-name" value="collaborate">
+                    <input type="hidden" name="services_selected" id="servicesSelectedSummary" value="">
+                    <div class="honeypot-field" aria-hidden="true">
+                        <label for="botField">Do not fill this out if you are human</label>
+                        <input id="botField" name="bot-field" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <!-- C. Service Selection -->
+                    <div class="collab-panel" aria-labelledby="servicesHeading">
+                        <div class="collab-panel-head">
+                            <div>
+                                <span class="panel-step">Step 01</span>
+                                <h2 id="servicesHeading">Select Services <span class="required-star" aria-hidden="true">*</span></h2>
+                            </div>
+                            <p class="panel-hint">Choose one or more services for your project.</p>
+                        </div>
+
+                        <div class="service-select-grid" role="group" aria-labelledby="servicesHeading">
+                            <label class="service-option-card">
+                                <input type="checkbox" name="service" value="Website Development" class="service-checkbox">
+                                <span class="service-card-body">
+                                    <span class="service-icon"><i class="fas fa-globe" aria-hidden="true"></i></span>
+                                    <span class="service-title">Website Development</span>
+                                    <span class="service-desc">Responsive, modern websites built for clarity and speed.</span>
+                                </span>
+                            </label>
+
+                            <label class="service-option-card">
+                                <input type="checkbox" name="service" value="Web Application Development" class="service-checkbox">
+                                <span class="service-card-body">
+                                    <span class="service-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
+                                    <span class="service-title">Web Application Development</span>
+                                    <span class="service-desc">Interactive web apps, portals, and full-stack tools.</span>
+                                </span>
+                            </label>
+
+                            <label class="service-option-card">
+                                <input type="checkbox" name="service" value="Mobile Application Development" class="service-checkbox">
+                                <span class="service-card-body">
+                                    <span class="service-icon"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span>
+                                    <span class="service-title">Mobile Application Development</span>
+                                    <span class="service-desc">Cross-platform mobile apps for Android and iOS.</span>
+                                </span>
+                            </label>
+
+                            <label class="service-option-card">
+                                <input type="checkbox" name="service" value="AI Agent Development" class="service-checkbox">
+                                <span class="service-card-body">
+                                    <span class="service-icon"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                                    <span class="service-title">AI Agent Development</span>
+                                    <span class="service-desc">Multi-agent orchestration and specialized task automation.</span>
+                                </span>
+                            </label>
+
+                            <label class="service-option-card">
+                                <input type="checkbox" name="service" value="AI Assistant Development" class="service-checkbox">
+                                <span class="service-card-body">
+                                    <span class="service-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                                    <span class="service-title">AI Assistant Development</span>
+                                    <span class="service-desc">Intelligent assistants tailored to your workflow.</span>
+                                </span>
+                            </label>
+
+                            <label class="service-option-card">
+                                <input type="checkbox" name="service" value="Custom Digital Solutions" class="service-checkbox">
+                                <span class="service-card-body">
+                                    <span class="service-icon"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+                                    <span class="service-title">Custom Digital Solutions</span>
+                                    <span class="service-desc">Interactive experiences, games, and bespoke builds.</span>
+                                </span>
+                            </label>
+                        </div>
+                        <span class="field-error" id="servicesError" role="alert"></span>
+                    </div>
+
+                    <!-- D. Project Enquiry Form -->
+                    <div class="collab-panel" aria-labelledby="briefHeading">
+                        <div class="collab-panel-head">
+                            <div>
+                                <span class="panel-step">Step 02</span>
+                                <h2 id="briefHeading">Project Brief</h2>
+                            </div>
+                            <p class="panel-hint"><span class="required-star">*</span> Required fields</p>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="clientName">Client Name <span class="required-star" aria-hidden="true">*</span></label>
+                                <input
+                                    id="clientName"
+                                    name="client_name"
+                                    type="text"
+                                    maxlength="100"
+                                    placeholder="Your full name"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="clientNameError"
+                                    autocomplete="name"
+                                >
+                                <span class="field-error" id="clientNameError" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="clientEmail">Email Address <span class="required-star" aria-hidden="true">*</span></label>
+                                <input
+                                    id="clientEmail"
+                                    name="email"
+                                    type="email"
+                                    maxlength="150"
+                                    placeholder="you@company.com"
+                                    required
+                                    aria-required="true"
+                                    aria-describedby="clientEmailError"
+                                    autocomplete="email"
+                                >
+                                <span class="field-error" id="clientEmailError" role="alert"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="clientPhone">Phone Number <span class="required-star" aria-hidden="true">*</span></label>
+                                <div class="phone-input-group">
+                                    <select id="countryCode" name="country_code" aria-label="Country calling code">
+                                        <option value="+91" selected>+91 (IN)</option>
+                                        <option value="+1">+1 (US/CA)</option>
+                                        <option value="+44">+44 (UK)</option>
+                                        <option value="+971">+971 (UAE)</option>
+                                        <option value="+65">+65 (SG)</option>
+                                        <option value="+61">+61 (AU)</option>
+                                        <option value="+49">+49 (DE)</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <input
+                                        id="clientPhone"
+                                        name="phone"
+                                        type="tel"
+                                        maxlength="20"
+                                        placeholder="98765 43210"
+                                        required
+                                        aria-required="true"
+                                        aria-describedby="clientPhoneError"
+                                        autocomplete="tel-national"
+                                    >
+                                </div>
+                                <span class="field-error" id="clientPhoneError" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="clientCompany">Company or Organization <span class="optional-tag">Optional</span></label>
+                                <input
+                                    id="clientCompany"
+                                    name="company"
+                                    type="text"
+                                    maxlength="120"
+                                    placeholder="Company, startup, or team name"
+                                    autocomplete="organization"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="projectBudget">Approximate Budget <span class="optional-tag">Optional</span></label>
+                                <select id="projectBudget" name="budget">
+                                    <option value="">Select budget range</option>
+                                    <option value="Under $500">Under $500</option>
+                                    <option value="$500 - $1,500">$500 &ndash; $1,500</option>
+                                    <option value="$1,500 - $3,500">$1,500 &ndash; $3,500</option>
+                                    <option value="$3,500+">$3,500+</option>
+                                    <option value="Let's discuss">Let&rsquo;s discuss</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="projectTimeline">Preferred Timeline <span class="optional-tag">Optional</span></label>
+                                <select id="projectTimeline" name="timeline">
+                                    <option value="">Select timeline</option>
+                                    <option value="2-4 weeks">2&ndash;4 weeks</option>
+                                    <option value="1-2 months">1&ndash;2 months</option>
+                                    <option value="2-3+ months">2&ndash;3+ months</option>
+                                    <option value="Flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="referenceUrl">Reference Website or Project URL <span class="optional-tag">Optional</span></label>
+                            <input
+                                id="referenceUrl"
+                                name="reference_url"
+                                type="url"
+                                maxlength="300"
+                                placeholder="https://example.com"
+                                aria-describedby="referenceUrlError"
+                            >
+                            <span class="field-error" id="referenceUrlError" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="projectDescription">Project Description <span class="required-star" aria-hidden="true">*</span></label>
+                                <span class="char-counter" id="descCharCount">0 / 2000</span>
+                            </div>
+                            <textarea
+                                id="projectDescription"
+                                name="project_description"
+                                minlength="20"
+                                maxlength="2000"
+                                placeholder="Describe your goals, key features, target users, and anything you'd like to build..."
+                                required
+                                aria-required="true"
+                                aria-describedby="projectDescriptionError"
+                            ></textarea>
+                            <span class="field-error" id="projectDescriptionError" role="alert"></span>
+                        </div>
+
+                        <p class="privacy-note">
+                            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                            <span>Your enquiry is transmitted securely over HTTPS and used solely to review and respond to your project request.</span>
+                        </p>
+
+                        <div class="submit-row">
+                            <button type="submit" class="quest-submit-btn" id="questSubmitBtn">
+                                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                <span>Send Your Project Brief</span>
+                            </button>
+                            <span class="submit-subtext">Your next idea starts here.</span>
+                        </div>
+
+                        <!-- Error Banner -->
+                        <div class="collab-status error" id="collabErrorBanner" role="alert" hidden>
+                            <p id="collabErrorText">We couldn&rsquo;t submit your brief right now. Your details have been preserved.</p>
+                            <button type="button" class="retry-btn" id="retrySubmitBtn">
+                                <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                                <span>Try Again</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Confirmed Success State -->
+                <div class="collab-success-card" id="collabSuccessCard" role="status" aria-live="polite" hidden>
+                    <div class="success-icon-ring" aria-hidden="true">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2>Your project brief has been received!</h2>
+                    <p>Thank you for reaching out. I&rsquo;ll review your requirements and get back to you.</p>
+                    <div class="success-actions">
+                        <a href="index.html" class="vyom-cta-primary">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                            <span>Back to Portfolio</span>
+                        </a>
+                        <button type="button" class="vyom-cta-secondary" id="newEnquiryBtn">
+                            <span>Send Another Brief</span>
+                        </button>
+                    </div>
                 </div>
-
-                <div class="form-group">
-                    <label for="clientEmail">Email Address <span class="required-star" aria-hidden="true">*</span></label>
-                    <input
-                        id="clientEmail"
-                        name="email"
-                        type="email"
-                        placeholder="you@example.com"
-                        required
-                        aria-required="true"
-                        autocomplete="email"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="workType">Type of Work Required <span class="required-star" aria-hidden="true">*</span></label>
-                    <select id="workType" name="work_type" required aria-required="true">
-                        <option value="" disabled selected>Select a service...</option>
-                        <option value="Website Development">Website Development</option>
-                        <option value="Web Application Development">Web Application Development</option>
-                        <option value="Mobile Application Development">Mobile Application Development</option>
-                        <option value="AI Agent Development">AI Agent Development</option>
-                        <option value="AI Assistant Development">AI Assistant Development</option>
-                        <option value="Other Custom Projects">Other Custom Projects</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="workDetails">Project Description <span class="required-star" aria-hidden="true">*</span></label>
-                    <textarea
-                        id="workDetails"
-                        name="details"
-                        placeholder="Describe your project goals, timeline, and requirements..."
-                        required
-                        aria-required="true"
-                    ></textarea>
-                </div>
-
-                <button type="submit" class="quest-submit-btn" id="questSubmitBtn">
-                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                    <span>Send Your Quest</span>
-                </button>
-
-                <div class="collab-status" id="collabStatus" role="status" aria-live="polite"></div>
-            </form>
+            </div>
         </section>
     </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Vignesh &middot; Founder of Vyom TechnologieZ &middot; Imagine Beyond Limits.</p>
+        </div>
+    </footer>
 
     <script src="collaborate.js"></script>
 </body>
