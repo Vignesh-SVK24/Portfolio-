@@ -114,25 +114,37 @@ img { max-width: 100%; display: block; }
     top: calc(1.2rem + env(safe-area-inset-top, 0px));
     left: calc(1.2rem + env(safe-area-inset-left, 0px));
     z-index: 10002;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: rgba(12, 14, 18, 0.82);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background: rgba(16, 27, 58, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(123, 200, 229, 0.38);
+    color: var(--color-cream);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 28px rgba(7, 12, 28, 0.55);
     transition: transform 0.3s var(--ease-premium), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.nav-logo-toggle::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-amber);
+    box-shadow: 0 0 8px rgba(232, 181, 104, 0.8);
 }
 .nav-logo-toggle:hover {
     transform: scale(1.06);
-    border-color: var(--accent-cyan);
-    box-shadow: 0 12px 32px rgba(123, 200, 229, 0.22);
+    border-color: var(--color-amber);
+    background: rgba(38, 49, 75, 0.9);
+    box-shadow: var(--shadow-glow-amber);
 }
 .nav-logo-toggle.active {
     opacity: 0;
@@ -218,12 +230,13 @@ img { max-width: 100%; display: block; }
 /* Side Nav (Hidden by default inside "V" logo, animated slide-in) */
 .side-nav {
     position: fixed; left: 0; top: 0; bottom: 0;
-    width: 260px; padding: 2.2rem 1.7rem;
+    width: 265px; padding: 2.2rem 1.7rem;
     display: flex; flex-direction: column; justify-content: space-between;
-    z-index: 10001; background: rgba(10, 11, 14, 0.94);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-right: 1px solid rgba(255,255,255,0.1);
-    box-shadow: 18px 0 48px rgba(0, 0, 0, 0.65);
+    z-index: 10001;
+    background: linear-gradient(180deg, rgba(16, 27, 58, 0.94) 0%, rgba(38, 49, 75, 0.95) 100%);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border-right: 1.5px solid rgba(123, 200, 229, 0.24);
+    box-shadow: 18px 0 48px rgba(7, 12, 28, 0.72);
     transform: translateX(-105%);
     transition: transform 0.45s var(--ease-premium);
 }
@@ -284,16 +297,17 @@ img { max-width: 100%; display: block; }
 }
 .nav-links { display: flex; flex-direction: column; gap: 1.6rem; }
 .nav-link {
-    font-family: 'Inter', sans-serif; font-size: 0.9rem;
-    font-weight: 600; letter-spacing: 1.8px; color: rgba(255,255,255,0.7);
+    font-family: var(--font-body); font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 1.8px; color: var(--color-light);
     transition: all 0.3s; position: relative; padding-left: 0;
 }
 .nav-link::before {
     content: ''; position: absolute; left: -1.2rem; top: 50%;
-    width: 0; height: 2px; background: var(--color-sky);
+    width: 0; height: 3px; border-radius: 2px; background: var(--gradient-cta);
     transition: width 0.3s; transform: translateY(-50%);
 }
-.nav-link:hover, .nav-link.active { color: #fff; padding-left: 0.5rem; }
+.nav-link:hover, .nav-link.active { color: var(--color-cream); padding-left: 0.55rem; }
+.nav-link.active { color: var(--color-amber); }
 .nav-link:hover::before, .nav-link.active::before { width: 1rem; }
 .social-icons { display: flex; gap: 1rem; }
 .social-icons a {
@@ -339,9 +353,9 @@ img { max-width: 100%; display: block; }
     height: clamp(340px, 54vh, 490px);
     border-radius: 38px;
     overflow: hidden;
-    border: 2px solid rgba(232, 181, 104, 0.42);
-    box-shadow: 0 26px 64px rgba(7, 12, 28, 0.75), 0 0 38px rgba(123, 200, 229, 0.14);
-    background: linear-gradient(135deg, #101B3A 0%, #3159A5 100%);
+    border: 2px solid rgba(232, 181, 104, 0.45);
+    box-shadow: 0 26px 64px rgba(7, 12, 28, 0.78), 0 0 42px rgba(123, 200, 229, 0.16);
+    background: linear-gradient(180deg, #101B3A 0%, #3159A5 42%, #7BC8E5 74%, #E8B568 94%, #F18488 100%);
 }
 .hero-bg-img {
     position: relative;
@@ -350,7 +364,9 @@ img { max-width: 100%; display: block; }
     height: 100%;
     object-fit: cover;
     object-position: center 45%;
-    filter: brightness(0.58) contrast(1.08) saturate(0.95);
+    opacity: 0.34;
+    mix-blend-mode: soft-light;
+    filter: contrast(1.12) saturate(1.05);
     transform: scale(1.02);
     transition: transform 8s ease;
 }
@@ -446,7 +462,7 @@ img { max-width: 100%; display: block; }
     max-width: 100%;
     object-fit: contain;
     object-position: bottom center;
-    filter: contrast(1.04) brightness(0.98) drop-shadow(0 16px 32px rgba(8, 9, 16, 0.78));
+    filter: contrast(1.04) brightness(0.98) drop-shadow(0 0 26px rgba(232, 181, 104, 0.24)) drop-shadow(0 18px 34px rgba(7, 12, 28, 0.8));
 }
 
 /* Subtitle, Tagline & CTA */
@@ -488,22 +504,22 @@ img { max-width: 100%; display: block; }
     align-items: center;
     gap: 0.75rem;
     padding: 0.88rem 2.1rem;
-    background: linear-gradient(135deg, var(--color-accent), #ff8fa3);
-    border: 2px solid rgba(246, 244, 239, 0.35);
+    background: var(--gradient-cta);
+    border: 2px solid rgba(255, 240, 210, 0.38);
     border-radius: var(--radius-pill);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 1.8px;
-    color: #12131c;
-    box-shadow: 0 8px 24px rgba(255, 110, 136, 0.32);
+    color: var(--color-midnight);
+    box-shadow: var(--shadow-glow-amber);
     transition: all 0.3s ease;
 }
 .hero-cta:hover {
-    background: linear-gradient(135deg, var(--color-highlight), #6be3ff);
+    background: var(--gradient-cta-hover);
     border-color: var(--color-cream);
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0, 204, 255, 0.35);
+    box-shadow: var(--shadow-glow-sky);
 }
 .hero-cta i { transition: transform 0.3s; font-size: 0.85rem; }
 .hero-cta:hover i { transform: translateX(5px); }
