@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#12131c">
+    <meta name="description" content="Collaborate with Vignesh (Vyom TechnologieZ) on websites, web apps, AI agents, and interactive digital experiences.">
+    <title>Let's Collaborate | Vignesh — PortFolio</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+    <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+
+    <!-- ======== SECURITY HEADERS ======== -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' https://cdnjs.cloudflare.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+        font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+        img-src 'self' data: https://github.com https://avatars.githubusercontent.com;
+        connect-src 'self';
+        frame-src 'none';
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+    ">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+
+    <!-- ======== FONTS & STYLES ======== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="collab-page">
+    <main class="collab-shell">
+        <a href="index.html#contact" class="collab-back-link">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to PortFolio</span>
+        </a>
+
+        <section class="collab-card" aria-labelledby="collabHeading">
+            <header class="collab-header">
+                <span class="section-eyebrow">Vyom TechnologieZ &bull; Client Inquiry</span>
+                <h1 class="section-title cursive-title" id="collabHeading">
+                    Let&rsquo;s Collaborate
+                    <span class="anime-flourish" aria-hidden="true"><i class="fas fa-sparkles"></i></span>
+                </h1>
+                <p class="collab-subtitle">
+                    Share your project details below to build modern websites, web applications, or AI-powered digital experiences together.
+                </p>
+            </header>
+
+            <form
+                class="collab-form"
+                id="collaborateForm"
+                name="collaborate"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+            >
+                <input type="hidden" name="form-name" value="collaborate">
+                <div class="honeypot-field" aria-hidden="true">
+                    <label for="botField">Leave this empty</label>
+                    <input id="botField" name="bot-field" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="clientName">Client Name <span class="required-star" aria-hidden="true">*</span></label>
+                    <input
+                        id="clientName"
+                        name="name"
+                        type="text"
+                        placeholder="Enter your name"
+                        required
+                        aria-required="true"
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="clientPhone">Phone Number <span class="required-star" aria-hidden="true">*</span></label>
+                    <input
+                        id="clientPhone"
+                        name="phone"
+                        type="tel"
+                        placeholder="+91 00000 00000"
+                        required
+                        aria-required="true"
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="clientEmail">Email Address <span class="required-star" aria-hidden="true">*</span></label>
+                    <input
+                        id="clientEmail"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        required
+                        aria-required="true"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="workDetails">Type of Work / Details <span class="required-star" aria-hidden="true">*</span></label>
+                    <textarea
+                        id="workDetails"
+                        name="details"
+                        placeholder="Describe your website, web app, AI agent, or interactive project..."
+                        required
+                        aria-required="true"
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="quest-submit-btn" id="questSubmitBtn">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    <span>Send Your Quest</span>
+                </button>
+
+                <div class="collab-status" id="collabStatus" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
+    <script src="collaborate.js"></script>
+</body>
+</html>
