@@ -157,9 +157,13 @@ if (statsSection) counterObserver.observe(statsSection);
 // ===== SMOOTH SCROLL FOR NAV LINKS =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = document.querySelector(anchor.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
     });
 });
 
@@ -501,6 +505,7 @@ function initThreeScene() {
 // ===== 3D CARD INTERACTIVE TILT & SPECULAR SHEEN =====
 function initCard3DTilt() {
     if (window.innerWidth < 768) return; // Touch devices keep standard smooth performance
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const tiltCards = document.querySelectorAll('.work-card');
 

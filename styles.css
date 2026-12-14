@@ -577,7 +577,7 @@ img { max-width: 100%; display: block; }
 
 /* ===== SECTION TITLES ===== */
 .section-eyebrow {
-    display: inline-block;
+    display: block;
     font-family: 'Inter', sans-serif;
     font-size: 0.76rem;
     font-weight: 700;
