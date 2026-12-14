@@ -1,25 +1,32 @@
-/* ===== DESIGN TOKENS (ANIME THEME) ===== */
+/* ===== DESIGN TOKENS (COLOURFUL ANIME THEME) ===== */
 :root {
-    --bg-primary: #12131c;
-    --bg-secondary: #191b28;
-    --color-panel-bg: #272934;
-    --color-accent: #ff6e88;
-    --color-light: #a4adc7;
-    --color-highlight: #00ccff;
-    --color-mint: #7ef2d4;
-    --color-cream: #f6f4ef;
-    --surface-glass: rgba(39, 41, 52, 0.58);
-    --surface-glass-hover: rgba(49, 52, 68, 0.78);
-    --border-subtle: rgba(164, 173, 199, 0.16);
-    --border-accent: rgba(255, 110, 136, 0.45);
-    --accent-cyan: #00ccff;
-    --accent-cyan-bright: #5ce1ff;
-    --accent-deep: #ff6e88;
-    --text-primary: #f6f4ef;
-    --text-muted: #a4adc7;
+    --color-midnight: #101B3A;
+    --color-royal: #3159A5;
+    --color-slate: #26314B;
+    --color-amber: #E8B568;
+    --color-cream: #FFF0D2;
+    --color-coral: #F18488;
+    --color-lavender: #A99BEB;
+    --color-sky: #7BC8E5;
+
+    --bg-primary: var(--color-midnight);
+    --bg-secondary: var(--color-slate);
+    --color-panel-bg: #1B2749;
+    --color-accent: var(--color-amber);
+    --color-light: #C6D2EE;
+    --color-highlight: var(--color-sky);
+    --surface-glass: rgba(38, 49, 75, 0.62);
+    --surface-glass-hover: rgba(49, 89, 165, 0.36);
+    --border-subtle: rgba(123, 200, 229, 0.2);
+    --border-accent: rgba(232, 181, 104, 0.5);
+    --accent-cyan: var(--color-sky);
+    --accent-cyan-bright: #9BE0FA;
+    --accent-deep: var(--color-royal);
+    --text-primary: var(--color-cream);
+    --text-muted: #C6D2EE;
     --radius-card: 18px;
     --radius-pill: 999px;
-    --shadow-elevated: 0 18px 42px rgba(8, 9, 16, 0.65);
+    --shadow-elevated: 0 18px 42px rgba(7, 12, 28, 0.65);
     --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -319,9 +326,9 @@ img { max-width: 100%; display: block; }
     height: clamp(340px, 54vh, 490px);
     border-radius: 38px;
     overflow: hidden;
-    border: 2px solid rgba(255, 110, 136, 0.35);
-    box-shadow: 0 26px 64px rgba(8, 9, 16, 0.72), 0 0 36px rgba(0, 204, 255, 0.1);
-    background: #1a1c29;
+    border: 2px solid rgba(232, 181, 104, 0.42);
+    box-shadow: 0 26px 64px rgba(7, 12, 28, 0.75), 0 0 38px rgba(123, 200, 229, 0.14);
+    background: linear-gradient(135deg, #101B3A 0%, #3159A5 100%);
 }
 .hero-bg-img {
     position: relative;
@@ -330,7 +337,7 @@ img { max-width: 100%; display: block; }
     height: 100%;
     object-fit: cover;
     object-position: center 45%;
-    filter: brightness(0.55) contrast(1.1) saturate(0.88) hue-rotate(-8deg);
+    filter: brightness(0.58) contrast(1.08) saturate(0.95);
     transform: scale(1.02);
     transition: transform 8s ease;
 }
@@ -341,8 +348,16 @@ img { max-width: 100%; display: block; }
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: radial-gradient(circle at 50% 42%, rgba(25, 27, 40, 0.2) 0%, rgba(18, 19, 28, 0.75) 100%),
-                linear-gradient(180deg, rgba(18, 19, 28, 0.22) 0%, rgba(255, 110, 136, 0.08) 55%, rgba(18, 19, 28, 0.8) 100%);
+    background: radial-gradient(circle at 50% 42%, rgba(49, 89, 165, 0.22) 0%, rgba(16, 27, 58, 0.75) 100%),
+                linear-gradient(180deg, rgba(16, 27, 58, 0.22) 0%, rgba(232, 181, 104, 0.1) 55%, rgba(16, 27, 58, 0.82) 100%);
+    pointer-events: none;
+}
+.hero-anime-sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
     pointer-events: none;
 }
 
@@ -566,11 +581,37 @@ img { max-width: 100%; display: block; }
 
 /* ===== ABOUT ===== */
 .about-section {
-    background: rgba(25, 27, 40, 0.85);
+    background: linear-gradient(180deg, rgba(38, 49, 75, 0.88) 0%, rgba(27, 39, 73, 0.92) 100%);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-top: 1px solid var(--border-subtle);
 }
+.about-description-secondary {
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+}
+.agent-network-pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.95rem;
+    margin-bottom: 1.8rem;
+    background: rgba(16, 27, 58, 0.65);
+    border: 1px solid rgba(123, 200, 229, 0.3);
+    border-radius: 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-cream);
+}
+.agent-node {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-sky);
+}
+.agent-node i { color: var(--color-amber); }
+.agent-arrow { color: var(--color-coral); font-weight: 700; }
 .about-grid {
     display: grid; grid-template-columns: 1.2fr 0.8fr;
     gap: 3.5rem; align-items: center;
@@ -710,6 +751,13 @@ img { max-width: 100%; display: block; }
     align-items: center;
     gap: 0.5rem;
 }
+.skill-category-card:nth-child(1) { border-color: rgba(123, 200, 229, 0.3); }
+.skill-category-card:nth-child(2) { border-color: rgba(169, 155, 235, 0.32); }
+.skill-category-card:nth-child(3) { border-color: rgba(241, 132, 136, 0.32); }
+.skill-category-card:nth-child(4) { border-color: rgba(232, 181, 104, 0.32); }
+.skill-category-card:nth-child(2) h4 i { color: var(--color-lavender); }
+.skill-category-card:nth-child(3) h4 i { color: var(--color-coral); }
+.skill-category-card:nth-child(4) h4 i { color: var(--color-amber); }
 .skill-category-card h4 i {
     color: var(--accent-cyan);
     font-size: 0.85rem;
@@ -1597,11 +1645,12 @@ img { max-width: 100%; display: block; }
     margin-left: 2px;
 }
 .form-group input,
+.form-group select,
 .form-group textarea {
     width: 100%;
     padding: 0.85rem 1rem;
-    background: rgba(18, 19, 28, 0.78);
-    border: 1.5px solid rgba(164, 173, 199, 0.25);
+    background: rgba(16, 27, 58, 0.82);
+    border: 1.5px solid rgba(123, 200, 229, 0.28);
     border-radius: 12px;
     color: var(--color-cream);
     font-family: 'Inter', sans-serif;
@@ -1609,14 +1658,16 @@ img { max-width: 100%; display: block; }
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .form-group input:focus,
+.form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--color-highlight);
-    box-shadow: 0 0 0 3px rgba(0, 204, 255, 0.18);
+    border-color: var(--color-amber);
+    box-shadow: 0 0 0 3px rgba(232, 181, 104, 0.22);
 }
 .form-group input:required:invalid:not(:placeholder-shown),
+.form-group select:required:invalid:not(:placeholder-shown),
 .form-group textarea:required:invalid:not(:placeholder-shown) {
-    border-color: var(--color-accent);
+    border-color: var(--color-coral);
 }
 .form-group textarea {
     min-height: 130px;
