@@ -545,31 +545,116 @@ function initCard3DTilt() {
     });
 }
 
-// ===== HERO PORTRAIT 3D PARALLAX TILT =====
+// ===== HERO MULTI-PLANE 3D PARALLAX (Background + Typography + Portrait) =====
 function initHero3DParallax() {
-    if (window.innerWidth < 768) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const heroPortraitImg = document.querySelector('.hero-portrait img');
+
     const heroSection = document.getElementById('hero');
+    const heroBgImg = document.querySelector('.hero-bg-img');
+    const heroSky = document.querySelector('.hero-anime-sky');
+    const heroTypo = document.querySelector('.hero-editorial-typo');
+    const heroPortraitImg = document.querySelector('.hero-portrait img');
 
-    if (heroPortraitImg && heroSection) {
-        heroSection.addEventListener('mousemove', (e) => {
-            const rect = heroSection.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
+    if (!heroSection || !heroPortraitImg) return;
 
-            heroPortraitImg.style.transform = `perspective(1000px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg) translate3d(${(x * 8).toFixed(1)}px, 0, 8px)`;
-        });
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let currentScroll = 0;
+    let targetScroll = 0;
+    let rafId = null;
 
-        heroSection.addEventListener('mouseleave', () => {
-            heroPortraitImg.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)';
-            heroPortraitImg.style.transition = 'transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
-        });
+    const updateScrollTarget = () => {
+        const heroHeight = heroSection.offsetHeight || window.innerHeight;
+        const clampedY = Math.min(Math.max(window.scrollY, 0), heroHeight);
+        targetScroll = clampedY / heroHeight;
+        startLoop();
+    };
 
-        heroSection.addEventListener('mouseenter', () => {
-            heroPortraitImg.style.transition = 'none';
-        });
-    }
+    const tick = () => {
+        const ease = 0.085;
+        currentX += (targetX - currentX) * ease;
+        currentY += (targetY - currentY) * ease;
+        currentScroll += (targetScroll - currentScroll) * ease;
+
+        const isDesktop = window.innerWidth >= 768;
+        const px = isDesktop ? currentX : currentX * 0.45;
+        const py = isDesktop ? currentY : currentY * 0.45;
+
+        // Plane 1: Background (slowest, 2-5px + subtle scroll)
+        const bgX = (px * -4).toFixed(2);
+        const bgY = (py * -4 + currentScroll * 28).toFixed(2);
+        if (heroBgImg) {
+            heroBgImg.style.transform = `scale(1.04) translate3d(${bgX}px, ${bgY}px, 0)`;
+        }
+        if (heroSky) {
+            heroSky.style.transform = `translate3d(${(px * -5).toFixed(2)}px, ${(py * -5 + currentScroll * 20).toFixed(2)}px, 0)`;
+        }
+
+        // Plane 2: Background Typography (intermediate, 4-9px + scroll)
+        if (heroTypo) {
+            const typoX = (px * 8).toFixed(2);
+            const typoY = (py * 7 + currentScroll * 46).toFixed(2);
+            heroTypo.style.transform = `translate3d(${typoX}px, ${typoY}px, 0)`;
+        }
+
+        // Plane 3: Foreground Portrait (closest, 10-18px + 2-4deg tilt)
+        const rotY = isDesktop ? (px * 3.5).toFixed(2) : (px * 2).toFixed(2);
+        const rotX = isDesktop ? (-py * 2.5).toFixed(2) : (-py * 1.5).toFixed(2);
+        const portX = (px * 16).toFixed(2);
+        const portY = (py * 10 + currentScroll * -18).toFixed(2);
+        heroPortraitImg.style.transform = `perspective(1100px) rotateY(${rotY}deg) rotateX(${rotX}deg) translate3d(${portX}px, ${portY}px, 18px)`;
+
+        const settled =
+            Math.abs(targetX - currentX) < 0.001 &&
+            Math.abs(targetY - currentY) < 0.001 &&
+            Math.abs(targetScroll - currentScroll) < 0.001;
+
+        if (!settled) {
+            rafId = requestAnimationFrame(tick);
+        } else {
+            rafId = null;
+        }
+    };
+
+    const startLoop = () => {
+        if (!rafId) {
+            rafId = requestAnimationFrame(tick);
+        }
+    };
+
+    const setPointerFromClient = (clientX, clientY) => {
+        const rect = heroSection.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5)) * 2;
+        targetY = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5)) * 2;
+        startLoop();
+    };
+
+    heroSection.addEventListener('mousemove', (e) => {
+        setPointerFromClient(e.clientX, e.clientY);
+    }, { passive: true });
+
+    heroSection.addEventListener('mouseleave', () => {
+        targetX = 0;
+        targetY = 0;
+        startLoop();
+    });
+
+    heroSection.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+            setPointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+        }
+    }, { passive: true });
+
+    heroSection.addEventListener('touchend', () => {
+        targetX = 0;
+        targetY = 0;
+        startLoop();
+    }, { passive: true });
+
+    window.addEventListener('scroll', updateScrollTarget, { passive: true });
 }
 
 // ===== 3D RADIAL PROJECT CAROUSEL =====
