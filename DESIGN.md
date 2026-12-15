@@ -1,58 +1,33 @@
-# DESIGN SYSTEM — COSMIC LATTE & ANIME GOLDEN HOUR PORTFOLIO
+# DESIGN SYSTEM — IVORY × BURNT AMBER × FOREST GREEN
 
-A cohesive, warm **Cosmic Latte (`#FFF8E7`)** and **anime golden-hour sunset** visual design system built for Vignesh's developer portfolio (`https://vignesh24portfolio.netlify.app/`). Combines a bright Cosmic Latte editorial canvas with Japanese anime sunset lighting, cel-shaded crispness, and warm espresso typography.
+A cohesive editorial brand system built for Vignesh's developer portfolio (`https://vignesh24portfolio.netlify.app/`). Grounded in **Major Ivory (`#F4EFE6`)**, **Burnt Amber (`#C8792C`)**, and **Forest Green (`#1F3A2E`)** with restrained surfaces, crisp typography, and zero decorative clutter.
 
 ---
 
 ## 1. Colour Palette & Design Tokens
 
-### Primary Canvas & Surfaces
 | Token | Hex | Role |
 |---|---|---|
-| `--bg-primary` | `#FFF8E7` | **Cosmic Latte** primary canvas & section backgrounds |
-| `--bg-secondary` | `#F4EAD2` | Warm Latte Cream alternating section surfaces & footer |
-| `--color-panel-bg` | `#FFFBF0` | Soft Latte Card & panel surface |
-| `--text-primary` | `#241713` | Dark Espresso high-contrast headings & body text |
-| `--text-muted` | `#5C3D31` | Warm Umber secondary text & captions |
-
-### Golden-Hour Sunset Accents
-| Token | Hex | Role |
-|---|---|---|
-| `--color-electric-cyan` | `#FFD65A` | Warm sunset yellow highlights & primary CTA start |
-| `--color-amber` | `#F5A623` | Golden amber primary accent, active indicators & borders |
-| `--color-lavender` | `#E87932` | Burnt orange secondary category accents & hover states |
-| `--color-coral` | `#C94B35` | Sunset red highlights, quote emphasis & validation states |
-| `--color-royal` | `#8F302B` | Deep crimson horizon depth inside the hero sunset card |
-
-### Gradients & Surfaces
-- `--gradient-cta`: `linear-gradient(135deg, #FFD65A 0%, #F5A623 100%)`
-- `--gradient-cta-hover`: `linear-gradient(135deg, #E87932 0%, #C94B35 100%)`
-- `--surface-glass`: `rgba(255, 251, 240, 0.88)` with `backdrop-filter: blur(18px)`
-- `--surface-glass-hover`: `rgba(245, 166, 35, 0.14)`
-- `--shadow-cel`: `4px 6px 0 rgba(232, 121, 50, 0.16)` (subtle warm cel-shaded offset depth)
-- `--shadow-elevated`: `0 18px 42px rgba(74, 48, 38, 0.1)`
+| `--color-ivory` | `#F4EFE6` | Primary website background & breathing room |
+| `--color-ivory-light` | `#FBF8F2` | Elevated cards, panels & form surfaces |
+| `--color-sand` | `#E9DFCE` | Subtle borders, dividers & alternating section tone |
+| `--color-amber` | `#C8792C` | Primary accent, CTAs, active indicators & focus highlights |
+| `--color-amber-soft` | `#D99A59` | Soft gradient highlight transitions |
+| `--color-forest` | `#1F3A2E` | Primary headings, structural dark contrast & footer |
+| `--color-forest-deep` | `#14291F` | High-contrast dark ink on amber buttons & dark cards |
+| `--color-forest-muted` | `#526B5C` | Secondary body text & subtle captions |
+| `--color-brown` | `#382A20` | Optional warm text contrast |
 
 ---
 
-## 2. Typography
+## 2. Landing Page Gradient & Composition
 
-- **Display & Headings (`--font-display`)**: `'Outfit', sans-serif` (`700`–`900`)
-- **Editorial Serif (`--font-serif`)**: `'Playfair Display', serif` (`700` italic for section titles & quote break)
-- **Body & UI (`--font-body`)**: `'Inter', system-ui, sans-serif` (`400`, `500`, `600`, `700`)
-
----
-
-## 3. Component & Visual Language Rules
-
-- **Navigation**: Collapsible `"V"` monogram toggle opening a translucent Cosmic Latte drawer (`#FFF8E7` + `backdrop-filter: blur(22px)`) with Golden Amber / Sunset Red active indicator lines.
-- **Sections**: Alternating Cosmic Latte (`#FFF8E7`) and Warm Latte Cream (`#F4EAD2`) surfaces separated by subtle warm borders and faint golden dot textures.
-- **Hero Frame**: The rounded anime golden-hour sunset hero card (`.hero-bg-card`) sits framed on the Cosmic Latte canvas with `#FFF8E7` `PortFolio` typography and foreground portrait.
-- **Cards**: Crisp `1.5px` borders (`--border-subtle` / `--border-accent`), rounded corners (`--radius-card: 18px`), and sunset-tinted category accents.
-- **Buttons**: Pill-shaped primary CTAs (`--radius-pill`) with `--gradient-cta` fill, dark espresso label (`#241713`), and smooth `--gradient-cta-hover` transition.
-- **Accessibility**: Visible `:focus-visible` outline (`2px solid var(--color-amber)`), `44×44px` minimum touch targets on mobile, and full `prefers-reduced-motion: reduce` support.
+- **Hero Canvas**: Smooth `Ivory (#F4EFE6) → Warm Sand (#E9DFCE) → Soft Amber (#D99A59) → Burnt Amber (#C8792C)` gradient with restrained Forest Green (`rgba(31, 58, 46, 0.16)`) atmospheric depth.
+- **Layering**: Oversized Forest Green `PortFolio` typography sits behind the centered foreground portrait cutout (`hero-cutout.png`), with multi-plane 3D parallax (`initHero3DParallax()`) and a soft bottom Ivory fade.
 
 ---
 
-## 4. Slider & Animation Preservation
+## 3. Preservation & Restraint
 
-- All existing 3D Radial Carousel (`#projects`) and 2-Row Liquid Glass Carousel (`#more-work`) geometry, JavaScript logic, timing, easing, drag/swipe, and responsive mechanics are preserved intact.
+- No unrelated color families, neon glows, dot grids, or decorative corner brackets.
+- All existing 3D Radial Carousel (`#projects`), 2-Row Liquid Glass Carousel (`#more-work`), and Collaboration form (`collaborate.html`) functionality remain intact.
