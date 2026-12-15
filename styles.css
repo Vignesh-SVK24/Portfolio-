@@ -400,9 +400,26 @@ img { max-width: 100%; display: block; }
     z-index: 2;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    padding: 0 4%;
+    padding: clamp(1.1rem, 3.6vh, 2.3rem) 4% 0;
+    pointer-events: none;
+}
+.hero-flank-labels {
+    position: absolute;
+    left: 4.5%;
+    right: 4.5%;
+    bottom: clamp(2.1rem, 6vh, 3.5rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: clamp(0.9rem, 2.1vw, 1.85rem);
+    letter-spacing: 0.04em;
+    color: #FFD65A;
+    text-transform: uppercase;
+    text-shadow: 0 6px 20px rgba(36, 23, 19, 0.65);
     pointer-events: none;
 }
 .hero-title {
@@ -410,21 +427,21 @@ img { max-width: 100%; display: block; }
     text-align: center;
     font-family: 'Outfit', sans-serif;
     font-weight: 900;
-    line-height: 0.9;
+    line-height: 0.88;
     margin: 0;
     pointer-events: auto;
 }
 .hero-title-mask {
     display: block;
     overflow: hidden;
-    padding: 0.06em 0.02em;
+    padding: 0.04em 0.02em;
 }
 .title-line {
     display: block;
-    font-size: clamp(3.6rem, 12.2vw, 10.6rem);
-    letter-spacing: -0.02em;
-    color: var(--color-cream);
-    text-shadow: 4px 6px 0 rgba(36, 23, 19, 0.85), 0 14px 36px rgba(18, 10, 8, 0.55);
+    font-size: clamp(3.6rem, 12.6vw, 11rem);
+    letter-spacing: -0.025em;
+    color: #FFD65A;
+    text-shadow: 4px 6px 0 rgba(36, 23, 19, 0.72), 0 14px 36px rgba(18, 10, 8, 0.5);
     transform: translateY(110%);
     opacity: 0;
     transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
@@ -440,7 +457,7 @@ img { max-width: 100%; display: block; }
 .hero-portrait {
     position: absolute;
     left: 50%;
-    bottom: -24px;
+    bottom: -10px;
     z-index: 4;
     width: auto;
     height: clamp(295px, 50vh, 465px);
@@ -455,17 +472,42 @@ img { max-width: 100%; display: block; }
                 transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
     will-change: transform, opacity;
 }
+.hero-portrait::after {
+    content: '';
+    position: absolute;
+    left: -14%;
+    right: -14%;
+    bottom: -4px;
+    height: 32%;
+    z-index: 2;
+    pointer-events: none;
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    background: linear-gradient(
+        to top,
+        #FFF8E7 0%,
+        rgba(255, 248, 231, 0.88) 28%,
+        rgba(245, 166, 35, 0.22) 64%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(to top, #000 32%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, #000 32%, transparent 100%);
+}
 .hero-section.hero-revealed .hero-portrait {
     opacity: 1;
     transform: translate(-50%, 0);
 }
 .hero-portrait img {
+    position: relative;
+    z-index: 1;
     width: auto;
     height: 100%;
     max-width: 100%;
     object-fit: contain;
     object-position: bottom center;
-    filter: contrast(1.04) brightness(0.98) drop-shadow(0 0 26px rgba(245, 166, 35, 0.24)) drop-shadow(0 18px 34px rgba(18, 10, 8, 0.8));
+    filter: contrast(1.04) brightness(0.98) drop-shadow(0 0 22px rgba(245, 166, 35, 0.22));
+    mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0, 0, 0, 0.52) 85%, transparent 100%);
 }
 
 /* Subtitle, Tagline & CTA */
@@ -1740,9 +1782,16 @@ img { max-width: 100%; display: block; }
     .nav-logo-v { font-size: 1.35rem; }
     .hero-section { min-height: 100svh; min-height: 100dvh; padding: 4.8rem 1rem 3.5rem; }
     .hero-bg-card { height: clamp(245px, 40vh, 320px); border-radius: 24px; }
+    .hero-editorial-typo { padding-top: 1rem; }
+    .hero-flank-labels {
+        left: 3.5%;
+        right: 3.5%;
+        bottom: 1.35rem;
+        font-size: clamp(0.6rem, 2.5vw, 0.82rem);
+    }
     .title-line { font-size: clamp(2.8rem, 14vw, 4.8rem); }
     .hero-portrait {
-        bottom: -16px;
+        bottom: -6px;
         height: clamp(215px, 35vh, 285px);
         transform: translate(-50%, 24px);
     }
