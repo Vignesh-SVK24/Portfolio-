@@ -1233,11 +1233,11 @@ img { max-width: 100%; display: block; }
     height: 445px;
     margin-top: -222.5px;
     margin-left: -180px;
-    background: linear-gradient(160deg, rgba(251, 248, 242, 0.98) 0%, rgba(233, 223, 206, 0.96) 100%);
-    border-radius: 18px;
+    background: var(--color-ivory-light);
+    border-radius: 16px;
     overflow: hidden;
-    border: 1.5px solid rgba(200, 121, 44, 0.28);
-    box-shadow: 0 18px 36px rgba(20, 41, 31, 0.14);
+    border: 1.5px solid var(--border-subtle);
+    box-shadow: 0 12px 28px rgba(20, 41, 31, 0.1);
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.35s ease,
@@ -1252,12 +1252,12 @@ img { max-width: 100%; display: block; }
     transition: none;
 }
 .radial-carousel .project-card.is-active {
-    border-color: rgba(200, 121, 44, 0.58);
-    box-shadow: 0 24px 56px rgba(20, 41, 31, 0.8), 0 0 28px rgba(200, 121, 44, 0.16);
+    border-color: var(--color-amber);
+    box-shadow: 0 18px 36px rgba(20, 41, 31, 0.16);
 }
 .radial-carousel .project-card.is-active:hover {
-    border-color: rgba(200, 121, 44, 0.72);
-    box-shadow: 0 28px 64px rgba(20, 41, 31, 0.88), 0 0 34px rgba(200, 121, 44, 0.24);
+    border-color: var(--color-amber);
+    box-shadow: 0 22px 42px rgba(20, 41, 31, 0.2);
 }
 .radial-carousel .project-card:not(.is-active) {
     cursor: pointer;
@@ -2458,12 +2458,179 @@ img { max-width: 100%; display: block; }
 }
 
 .radial-carousel .project-card.is-active {
-    box-shadow: 0 18px 36px rgba(20, 41, 31, 0.14);
+    box-shadow: 0 18px 36px rgba(20, 41, 31, 0.16);
 }
 
 .work-card.liquid-glass-card:hover {
     border-color: var(--color-amber);
     box-shadow: 0 14px 28px rgba(20, 41, 31, 0.12);
+}
+
+/* ===== ALTERNATING SECTION COLOUR IDENTITY (IVORY x AMBER x FOREST GREEN) ===== */
+
+/* 2. About Section — Forest Green Ground with Ivory Typography & Amber Accents */
+.about-section {
+    background: var(--color-forest);
+    border-top: 1px solid rgba(200, 121, 44, 0.28);
+}
+.about-section .section-title {
+    color: var(--color-ivory);
+    text-shadow: none;
+}
+.about-section .about-main-panel,
+.about-section .orchestration-card,
+.about-section .vyom-founder-panel {
+    background: var(--color-forest-deep);
+    border: 1px solid rgba(217, 154, 89, 0.28);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+.about-section .about-description,
+.about-section .vyom-brand-header h3 {
+    color: var(--color-ivory);
+}
+.about-section .vyom-description,
+.about-section .orchestration-header,
+.about-section .stat-label {
+    color: rgba(244, 239, 230, 0.8);
+}
+.about-section .stat-item,
+.about-section .orch-agent-node,
+.about-section .vyom-service-badge {
+    background: var(--color-forest);
+    color: var(--color-ivory);
+    border-color: rgba(217, 154, 89, 0.3);
+}
+.about-section .vyom-cta-secondary {
+    color: var(--color-ivory);
+    border-color: rgba(244, 239, 230, 0.35);
+}
+.about-section .vyom-cta-secondary:hover {
+    border-color: var(--color-amber);
+    color: var(--color-amber-soft);
+}
+
+/* 3. Projects Section — Ivory Canvas with Alternating Light & Dark Cards */
+.projects-section {
+    background: var(--color-ivory);
+    border-top: 1px solid var(--color-sand);
+}
+.radial-carousel .project-card:nth-child(even) {
+    background: var(--color-forest);
+    border-color: rgba(217, 154, 89, 0.32);
+}
+.radial-carousel .project-card:nth-child(even) .project-info h3 {
+    color: var(--color-ivory);
+}
+.radial-carousel .project-card:nth-child(even) .project-info p {
+    color: rgba(244, 239, 230, 0.82);
+}
+.radial-carousel .project-card:nth-child(even) .project-tags span {
+    background: rgba(200, 121, 44, 0.2);
+    color: var(--color-amber-soft);
+    border-color: rgba(217, 154, 89, 0.36);
+}
+
+/* 4. Background / Education — Warm Sand & Light Ivory Surfaces */
+.background-section {
+    background: var(--color-sand);
+    border-top: 1px solid rgba(31, 58, 46, 0.12);
+}
+.background-section .timeline-item {
+    background: var(--color-ivory-light);
+    border-color: rgba(31, 58, 46, 0.12);
+}
+.background-section .timeline-dot {
+    background: var(--color-ivory-light);
+    border-color: var(--color-amber);
+    color: var(--color-amber);
+}
+
+/* Quote Break — Light Ivory Bridge */
+.quote-section {
+    background: var(--color-ivory-light);
+    border-top: 1px solid var(--color-sand);
+    border-bottom: 1px solid rgba(200, 121, 44, 0.28);
+}
+
+/* 5. My Work Section — Forest Green Ground with Ivory Content & Amber Details */
+.more-work-section {
+    background: var(--color-forest);
+    border-top: 1px solid rgba(200, 121, 44, 0.28);
+}
+.more-work-section .section-title,
+.more-work-section .work-info h4 {
+    color: var(--color-ivory);
+    text-shadow: none;
+}
+.more-work-section .section-lead,
+.more-work-section .work-info p {
+    color: rgba(244, 239, 230, 0.8);
+}
+.more-work-section .liquid-nav-btn {
+    background: var(--color-forest-deep);
+    color: var(--color-ivory);
+    border-color: rgba(217, 154, 89, 0.4);
+}
+.more-work-section .liquid-nav-btn:hover {
+    background: var(--color-amber);
+    color: var(--color-forest-deep);
+    border-color: var(--color-amber);
+}
+.more-work-section .work-card.liquid-glass-card {
+    background: var(--color-forest-deep);
+    border-color: rgba(217, 154, 89, 0.26);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+.more-work-section .work-card.liquid-glass-card:hover {
+    background: #183024;
+    border-color: var(--color-amber);
+}
+.more-work-section .work-link {
+    color: var(--color-amber-soft);
+    background: rgba(200, 121, 44, 0.16);
+    border-color: rgba(217, 154, 89, 0.4);
+}
+.more-work-section .work-link:hover {
+    background: var(--color-amber);
+    color: var(--color-forest-deep);
+    border-color: transparent;
+}
+
+/* 6. Contact Section — Ivory Canvas with Forest Green Ink & Amber CTA */
+.contact-section {
+    background: var(--color-ivory);
+    border-top: 1px solid var(--color-sand);
+}
+.contact-section .contact-item {
+    background: var(--color-ivory-light);
+    border-color: var(--color-sand);
+}
+
+/* 7. Collaboration Page — Alternating Ivory & Forest Green Panels */
+.collab-hero-panel {
+    background: var(--color-forest);
+    border-color: rgba(217, 154, 89, 0.35);
+}
+.collab-hero-panel .collab-hero-title {
+    color: var(--color-ivory);
+}
+.collab-hero-panel .collab-hero-lead {
+    color: rgba(244, 239, 230, 0.84);
+}
+.collab-panel + .collab-panel {
+    background: var(--color-forest);
+    border-color: rgba(217, 154, 89, 0.35);
+}
+.collab-panel + .collab-panel .collab-panel-head h2,
+.collab-panel + .collab-panel .form-group label {
+    color: var(--color-ivory);
+}
+.collab-panel + .collab-panel .panel-hint,
+.collab-panel + .collab-panel .char-counter,
+.collab-panel + .collab-panel .optional-tag,
+.collab-panel + .collab-panel .privacy-note,
+.collab-panel + .collab-panel .submit-subtext {
+    color: rgba(244, 239, 230, 0.78);
 }
 
 @media (max-width: 768px) {
