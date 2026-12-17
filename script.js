@@ -573,38 +573,41 @@ function initHero3DParallax() {
     };
 
     const tick = () => {
-        const ease = 0.085;
+        const ease = 0.095;
         currentX += (targetX - currentX) * ease;
         currentY += (targetY - currentY) * ease;
         currentScroll += (targetScroll - currentScroll) * ease;
 
         const isDesktop = window.innerWidth >= 768;
-        const px = isDesktop ? currentX : currentX * 0.45;
-        const py = isDesktop ? currentY : currentY * 0.45;
+        const px = isDesktop ? currentX : currentX * 0.55;
+        const py = isDesktop ? currentY : currentY * 0.55;
 
-        // Plane 1: Background (slowest, 2-5px + subtle scroll)
-        const bgX = (px * -4).toFixed(2);
-        const bgY = (py * -4 + currentScroll * 28).toFixed(2);
+        // Plane 1: Background (slowest counter-motion, 6-8px + subtle scroll)
+        const bgX = (px * -7).toFixed(2);
+        const bgY = (py * -6 + currentScroll * 28).toFixed(2);
         if (heroBgImg) {
-            heroBgImg.style.transform = `scale(1.04) translate3d(${bgX}px, ${bgY}px, 0)`;
+            heroBgImg.style.transform = `scale(1.06) translate3d(${bgX}px, ${bgY}px, 0)`;
         }
         if (heroSky) {
-            heroSky.style.transform = `translate3d(${(px * -5).toFixed(2)}px, ${(py * -5 + currentScroll * 20).toFixed(2)}px, 0)`;
+            heroSky.style.transform = `translate3d(${(px * -9).toFixed(2)}px, ${(py * -7 + currentScroll * 20).toFixed(2)}px, 0)`;
         }
 
-        // Plane 2: Background Typography (intermediate, 4-9px + scroll)
+        // Plane 2: Background Typography (counter-depth separation behind portrait)
         if (heroTypo) {
-            const typoX = (px * 8).toFixed(2);
-            const typoY = (py * 7 + currentScroll * 46).toFixed(2);
+            const typoX = (px * -13).toFixed(2);
+            const typoY = (py * -10 + currentScroll * 48).toFixed(2);
             heroTypo.style.transform = `translate3d(${typoX}px, ${typoY}px, 0)`;
         }
 
-        // Plane 3: Foreground Portrait (closest, 10-18px + 2-4deg tilt)
-        const rotY = isDesktop ? (px * 3.5).toFixed(2) : (px * 2).toFixed(2);
-        const rotX = isDesktop ? (-py * 2.5).toFixed(2) : (-py * 1.5).toFixed(2);
-        const portX = (px * 16).toFixed(2);
-        const portY = (py * 10 + currentScroll * -18).toFixed(2);
-        heroPortraitImg.style.transform = `perspective(1100px) rotateY(${rotY}deg) rotateX(${rotX}deg) translate3d(${portX}px, ${portY}px, 18px)`;
+        // Plane 3: Foreground Portrait (prominent 3D depth, tilt, lift & dynamic shadow)
+        const rotY = isDesktop ? (px * 6.5).toFixed(2) : (px * 3.5).toFixed(2);
+        const rotX = isDesktop ? (-py * 4.5).toFixed(2) : (-py * 2.5).toFixed(2);
+        const portX = (px * 26).toFixed(2);
+        const portY = (py * 18 + currentScroll * -22).toFixed(2);
+        const shadowX = (-px * 18).toFixed(1);
+        const shadowY = (14 - py * 10).toFixed(1);
+        heroPortraitImg.style.transform = `perspective(850px) rotateY(${rotY}deg) rotateX(${rotX}deg) translate3d(${portX}px, ${portY}px, 36px) scale(1.03)`;
+        heroPortraitImg.style.filter = `contrast(1.04) brightness(0.99) drop-shadow(${shadowX}px ${shadowY}px 28px rgba(30, 43, 28, 0.28))`;
 
         const settled =
             Math.abs(targetX - currentX) < 0.001 &&
