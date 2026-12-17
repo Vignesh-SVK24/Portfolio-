@@ -969,10 +969,106 @@ function initLiquidWorkCarousel() {
     }
 }
 
+// ===== ABOUT SECTION: INTERACTIVE AI ORCHESTRATION =====
+function initAboutOrchestration() {
+    const card = document.getElementById('orchestrationCard');
+    if (!card) return;
+
+    const nodes = card.querySelectorAll('.orch-agent-node');
+    const stageEl = document.getElementById('orchDetailStage');
+    const textEl = document.getElementById('orchDetailText');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion) {
+        card.classList.add('orch-visible');
+    } else if ('IntersectionObserver' in window) {
+        const orchObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    card.classList.add('orch-visible');
+                    orchObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.2 });
+        orchObserver.observe(card);
+    } else {
+        card.classList.add('orch-visible');
+    }
+
+    const activateNode = (targetNode) => {
+        nodes.forEach((n) => {
+            n.classList.remove('is-active');
+            n.setAttribute('aria-selected', 'false');
+        });
+        targetNode.classList.add('is-active');
+        targetNode.setAttribute('aria-selected', 'true');
+
+        const numEl = targetNode.querySelector('.orch-step-num');
+        const nameEl = targetNode.querySelector('span:last-child');
+        if (stageEl && numEl && nameEl) {
+            stageEl.textContent = `${numEl.textContent} · ${nameEl.textContent}`;
+        }
+        if (textEl && targetNode.dataset.desc) {
+            textEl.textContent = targetNode.dataset.desc;
+        }
+    };
+
+    nodes.forEach((node) => {
+        node.addEventListener('mouseenter', () => activateNode(node));
+        node.addEventListener('click', () => activateNode(node));
+        node.addEventListener('focus', () => activateNode(node));
+    });
+}
+
+// ===== MY BACKGROUND SECTION: PROGRESSIVE SCROLL TIMELINE =====
+function initBackgroundTimeline() {
+    const timeline = document.getElementById('backgroundTimeline');
+    const progressLine = document.getElementById('timelineProgressLine');
+    if (!timeline || !progressLine) return;
+
+    const items = timeline.querySelectorAll('.timeline-item');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion) {
+        progressLine.style.transform = 'scaleY(1)';
+        items.forEach((item) => item.classList.add('is-milestone-active'));
+        return;
+    }
+
+    let rafPending = false;
+    const updateProgress = () => {
+        rafPending = false;
+        const rect = timeline.getBoundingClientRect();
+        const triggerY = window.innerHeight * 0.68;
+        const raw = (triggerY - rect.top) / Math.max(rect.height, 1);
+        const progress = Math.max(0, Math.min(1, raw));
+        progressLine.style.transform = `scaleY(${progress.toFixed(3)})`;
+
+        items.forEach((item) => {
+            const itemRect = item.getBoundingClientRect();
+            if (itemRect.top <= triggerY) {
+                item.classList.add('is-milestone-active');
+            }
+        });
+    };
+
+    const onScroll = () => {
+        if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(updateProgress);
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateProgress();
+}
+
 // Initialize Carousels & Card Interactions on DOMContentLoaded
 window.addEventListener('DOMContentLoaded', () => {
     initProjectsRadialCarousel();
     initLiquidWorkCarousel();
     initCard3DTilt();
     initHero3DParallax();
+    initAboutOrchestration();
+    initBackgroundTimeline();
 });
