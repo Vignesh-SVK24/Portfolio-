@@ -1,4 +1,4 @@
-/* ===== DESIGN TOKENS (IVORY x BURNT AMBER x FOREST GREEN) ===== */
+/* ===== DESIGN TOKENS (IVORY x BURNT AMBER x SAGE GREEN #9CAF88) ===== */
 :root {
     --color-ivory: #F4EFE6;
     --color-ivory-light: #FBF8F2;
@@ -7,20 +7,26 @@
     --color-amber: #C8792C;
     --color-amber-soft: #D99A59;
 
-    --color-forest: #1F3A2E;
-    --color-forest-deep: #14291F;
-    --color-forest-muted: #526B5C;
+    --color-sage: #9CAF88;
+    --color-sage-light: #C6D3B8;
+    --color-sage-soft: #DCE4D2;
+    --color-ink: #1E2B1C;
+    --color-ink-muted: #435540;
+
+    --color-forest: var(--color-sage);
+    --color-forest-deep: #7E9468;
+    --color-forest-muted: var(--color-ink-muted);
     --color-brown: #382A20;
 
-    --color-text-primary: #1F3A2E;
-    --color-text-secondary: #526B5C;
+    --color-text-primary: var(--color-ink);
+    --color-text-secondary: var(--color-ink-muted);
     --color-surface: #FBF8F2;
     --color-border: #E9DFCE;
 
     /* Semantic & Component Mappings */
-    --color-midnight: var(--color-forest);
-    --color-royal: var(--color-forest);
-    --color-slate: var(--color-forest-deep);
+    --color-midnight: var(--color-ink);
+    --color-royal: var(--color-ink);
+    --color-slate: var(--color-sage);
     --color-cream: var(--color-ivory);
     --color-coral: var(--color-amber);
     --color-lavender: var(--color-amber-soft);
@@ -32,15 +38,17 @@
     --bg-secondary: var(--color-sand);
     --color-panel-bg: var(--color-ivory-light);
     --color-accent: var(--color-amber);
-    --color-light: var(--color-forest-muted);
+    --color-light: var(--color-ink-muted);
     --color-highlight: var(--color-amber-soft);
     --surface-glass: rgba(251, 248, 242, 0.92);
-    --surface-glass-hover: rgba(233, 223, 206, 0.65);
+    --surface-glass-hover: rgba(220, 228, 210, 0.65);
     --border-subtle: var(--color-sand);
     --border-accent: rgba(200, 121, 44, 0.48);
     --gradient-cta: var(--color-amber);
-    --gradient-cta-hover: var(--color-forest);
-    --gradient-spatial: linear-gradient(135deg, rgba(217, 154, 89, 0.14) 0%, rgba(200, 121, 44, 0.08) 100%);
+    --gradient-cta-hover: var(--color-ink);
+    --gradient-sage-ivory: linear-gradient(135deg, #9CAF88 0%, #C6D3B8 48%, #F4EFE6 100%);
+    --gradient-ivory-sage: linear-gradient(135deg, #F4EFE6 0%, #DCE4D2 50%, #9CAF88 100%);
+    --gradient-spatial: linear-gradient(135deg, rgba(156, 175, 136, 0.22) 0%, rgba(244, 239, 230, 0.55) 100%);
     --accent-cyan: var(--color-amber);
     --accent-cyan-bright: var(--color-amber-soft);
     --accent-deep: var(--color-forest);
@@ -376,9 +384,9 @@ img { max-width: 100%; display: block; }
     border: none;
     box-shadow: none;
     background:
-        radial-gradient(ellipse at 20% 20%, rgba(217, 154, 89, 0.24), transparent 48%),
-        radial-gradient(ellipse at 85% 75%, rgba(31, 58, 46, 0.16), transparent 45%),
-        linear-gradient(125deg, #F4EFE6 0%, #E9DFCE 42%, #D99A59 74%, #C8792C 100%);
+        radial-gradient(ellipse at 20% 20%, rgba(217, 154, 89, 0.22), transparent 48%),
+        radial-gradient(ellipse at 85% 75%, rgba(156, 175, 136, 0.48), transparent 50%),
+        linear-gradient(130deg, #F4EFE6 0%, #DCE4D2 38%, #9CAF88 74%, #C8792C 100%);
 }
 .hero-bg-card::after {
     content: '';
@@ -461,7 +469,7 @@ img { max-width: 100%; display: block; }
     font-weight: 400;
     font-size: clamp(1.35rem, 3.4vw, 3.2rem);
     letter-spacing: 0.04em;
-    color: var(--color-forest);
+    color: var(--color-ink);
     text-transform: uppercase;
     text-shadow: 0 2px 12px rgba(244, 239, 230, 0.45);
     pointer-events: none;
@@ -484,7 +492,7 @@ img { max-width: 100%; display: block; }
     display: block;
     font-size: clamp(5.5rem, 21vw, 19rem);
     letter-spacing: 0.01em;
-    color: var(--color-forest);
+    color: var(--color-ink);
     text-shadow: 0 8px 26px rgba(244, 239, 230, 0.35);
     transform: translateY(110%);
     opacity: 0;
@@ -1749,9 +1757,9 @@ img { max-width: 100%; display: block; }
 .footer {
     padding: 2.2rem 0 calc(2.2rem + env(safe-area-inset-bottom, 0px)); text-align: center;
     border-top: 2px solid var(--color-amber);
-    background: var(--color-forest);
+    background: linear-gradient(90deg, #9CAF88 0%, #C6D3B8 50%, #9CAF88 100%);
 }
-.footer p { font-size: 0.88rem; color: var(--color-ivory); letter-spacing: 0.5px; }
+.footer p { font-size: 0.88rem; color: var(--color-ink); font-weight: 500; letter-spacing: 0.5px; }
 
 /* ===== ANIMATIONS ===== */
 [data-animate] { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -2461,78 +2469,78 @@ img { max-width: 100%; display: block; }
     box-shadow: 0 14px 28px rgba(20, 41, 31, 0.12);
 }
 
-/* ===== ALTERNATING SECTION COLOUR IDENTITY (IVORY x AMBER x FOREST GREEN) ===== */
+/* ===== ALTERNATING SECTION COLOUR IDENTITY (IVORY x AMBER x SAGE GREEN #9CAF88) ===== */
 
-/* 2. About Section — Forest Green Ground with Ivory Typography & Amber Accents */
+/* 2. About Section — Sage Green to Ivory Gradient with Light Ivory Cards */
 .about-section {
-    background: var(--color-forest);
+    background: linear-gradient(160deg, #9CAF88 0%, #C6D3B8 54%, #F4EFE6 100%);
     border-top: 1px solid rgba(200, 121, 44, 0.28);
 }
 .about-section .section-title {
-    color: var(--color-ivory);
+    color: var(--color-ink);
     text-shadow: none;
 }
 .about-section .about-main-panel,
 .about-section .orchestration-card,
 .about-section .vyom-founder-panel {
-    background: var(--color-forest-deep);
-    border: 1px solid rgba(217, 154, 89, 0.28);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    background: rgba(251, 248, 242, 0.9);
+    border: 1px solid rgba(156, 175, 136, 0.55);
+    box-shadow: 0 14px 32px rgba(30, 43, 28, 0.08);
 }
 .about-section .about-description,
 .about-section .vyom-brand-header h3 {
-    color: var(--color-ivory);
+    color: var(--color-ink);
 }
 .about-section .vyom-description,
 .about-section .orchestration-header,
 .about-section .stat-label {
-    color: rgba(244, 239, 230, 0.8);
+    color: var(--color-ink-muted);
 }
 .about-section .stat-item,
 .about-section .orch-agent-node,
 .about-section .vyom-service-badge {
-    background: var(--color-forest);
-    color: var(--color-ivory);
-    border-color: rgba(217, 154, 89, 0.3);
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    border-color: rgba(156, 175, 136, 0.65);
 }
 .about-section .vyom-cta-secondary {
-    color: var(--color-ivory);
-    border-color: rgba(244, 239, 230, 0.35);
+    color: var(--color-ink);
+    border-color: rgba(30, 43, 28, 0.35);
 }
 .about-section .vyom-cta-secondary:hover {
     border-color: var(--color-amber);
-    color: var(--color-amber-soft);
+    color: var(--color-amber);
 }
 
-/* 3. Projects Section — Ivory Canvas with Alternating Light & Dark Cards */
+/* 3. Projects Section — Ivory Canvas with Alternating Ivory & Sage-to-Ivory Cards */
 .projects-section {
     background: var(--color-ivory);
     border-top: 1px solid var(--color-sand);
 }
 .radial-carousel .project-card:nth-child(even) {
-    background: var(--color-forest);
-    border-color: rgba(217, 154, 89, 0.32);
+    background: linear-gradient(160deg, #9CAF88 0%, #DCE4D2 100%);
+    border-color: rgba(156, 175, 136, 0.75);
 }
 .radial-carousel .project-card:nth-child(even) .project-info h3 {
-    color: var(--color-ivory);
+    color: var(--color-ink);
 }
 .radial-carousel .project-card:nth-child(even) .project-info p {
-    color: rgba(244, 239, 230, 0.82);
+    color: var(--color-ink-muted);
 }
 .radial-carousel .project-card:nth-child(even) .project-tags span {
-    background: rgba(200, 121, 44, 0.2);
-    color: var(--color-amber-soft);
-    border-color: rgba(217, 154, 89, 0.36);
+    background: rgba(251, 248, 242, 0.72);
+    color: var(--color-ink);
+    border-color: rgba(200, 121, 44, 0.38);
 }
 
 /* 4. Background / Education — Warm Sand & Light Ivory Surfaces */
 .background-section {
     background: var(--color-sand);
-    border-top: 1px solid rgba(31, 58, 46, 0.12);
+    border-top: 1px solid rgba(30, 43, 28, 0.12);
 }
 .background-section .timeline-item {
     background: var(--color-ivory-light);
-    border-color: rgba(31, 58, 46, 0.12);
+    border-color: rgba(30, 43, 28, 0.12);
 }
 .background-section .timeline-dot {
     background: var(--color-ivory-light);
@@ -2547,51 +2555,51 @@ img { max-width: 100%; display: block; }
     border-bottom: 1px solid rgba(200, 121, 44, 0.28);
 }
 
-/* 5. My Work Section — Forest Green Ground with Ivory Content & Amber Details */
+/* 5. My Work Section — Sage Green to Ivory Gradient with Light Ivory Cards */
 .more-work-section {
-    background: var(--color-forest);
+    background: linear-gradient(155deg, #9CAF88 0%, #DCE4D2 60%, #F4EFE6 100%);
     border-top: 1px solid rgba(200, 121, 44, 0.28);
 }
 .more-work-section .section-title,
 .more-work-section .work-info h4 {
-    color: var(--color-ivory);
+    color: var(--color-ink);
     text-shadow: none;
 }
 .more-work-section .section-lead,
 .more-work-section .work-info p {
-    color: rgba(244, 239, 230, 0.8);
+    color: var(--color-ink-muted);
 }
 .more-work-section .liquid-nav-btn {
-    background: var(--color-forest-deep);
-    color: var(--color-ivory);
-    border-color: rgba(217, 154, 89, 0.4);
+    background: var(--color-ivory-light);
+    color: var(--color-ink);
+    border-color: rgba(200, 121, 44, 0.45);
 }
 .more-work-section .liquid-nav-btn:hover {
     background: var(--color-amber);
-    color: var(--color-forest-deep);
+    color: var(--color-ivory-light);
     border-color: var(--color-amber);
 }
 .more-work-section .work-card.liquid-glass-card {
-    background: var(--color-forest-deep);
-    border-color: rgba(217, 154, 89, 0.26);
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+    background: rgba(251, 248, 242, 0.92);
+    border-color: rgba(156, 175, 136, 0.6);
+    box-shadow: 0 12px 26px rgba(30, 43, 28, 0.08);
 }
 .more-work-section .work-card.liquid-glass-card:hover {
-    background: #183024;
+    background: #FBF8F2;
     border-color: var(--color-amber);
 }
 .more-work-section .work-link {
-    color: var(--color-amber-soft);
-    background: rgba(200, 121, 44, 0.16);
-    border-color: rgba(217, 154, 89, 0.4);
+    color: var(--color-ink);
+    background: rgba(200, 121, 44, 0.14);
+    border-color: rgba(200, 121, 44, 0.35);
 }
 .more-work-section .work-link:hover {
     background: var(--color-amber);
-    color: var(--color-forest-deep);
+    color: var(--color-ivory-light);
     border-color: transparent;
 }
 
-/* 6. Contact Section — Ivory Canvas with Forest Green Ink & Amber CTA */
+/* 6. Contact Section — Ivory Canvas with Dark Moss Ink & Amber CTA */
 .contact-section {
     background: var(--color-ivory);
     border-top: 1px solid var(--color-sand);
@@ -2601,31 +2609,31 @@ img { max-width: 100%; display: block; }
     border-color: var(--color-sand);
 }
 
-/* 7. Collaboration Page — Alternating Ivory & Forest Green Panels */
+/* 7. Collaboration Page — Alternating Ivory & Sage-to-Ivory Gradient Panels */
 .collab-hero-panel {
-    background: var(--color-forest);
-    border-color: rgba(217, 154, 89, 0.35);
+    background: linear-gradient(135deg, #9CAF88 0%, #C6D3B8 55%, #F4EFE6 100%);
+    border-color: rgba(156, 175, 136, 0.65);
 }
 .collab-hero-panel .collab-hero-title {
-    color: var(--color-ivory);
+    color: var(--color-ink);
 }
 .collab-hero-panel .collab-hero-lead {
-    color: rgba(244, 239, 230, 0.84);
+    color: var(--color-ink-muted);
 }
 .collab-panel + .collab-panel {
-    background: var(--color-forest);
-    border-color: rgba(217, 154, 89, 0.35);
+    background: linear-gradient(160deg, #9CAF88 0%, #DCE4D2 58%, #F4EFE6 100%);
+    border-color: rgba(156, 175, 136, 0.65);
 }
 .collab-panel + .collab-panel .collab-panel-head h2,
 .collab-panel + .collab-panel .form-group label {
-    color: var(--color-ivory);
+    color: var(--color-ink);
 }
 .collab-panel + .collab-panel .panel-hint,
 .collab-panel + .collab-panel .char-counter,
 .collab-panel + .collab-panel .optional-tag,
 .collab-panel + .collab-panel .privacy-note,
 .collab-panel + .collab-panel .submit-subtext {
-    color: rgba(244, 239, 230, 0.78);
+    color: var(--color-ink-muted);
 }
 
 @media (max-width: 768px) {
